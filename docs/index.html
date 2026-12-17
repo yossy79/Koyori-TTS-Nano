@@ -5,6 +5,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Koyori-TTS Nano | 日本語音声合成デモ</title>
 <meta name="description" content="ATOM S3Rで動く日本語音声合成エンジン、Koyori-TTS Nano。自由入力の音声合成と実機性能、声が生まれる仕組みを紹介します。">
+<link rel="canonical" href="https://koyori.yosbase.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Koyori">
+<meta property="og:url" content="https://koyori.yosbase.dev/">
+<meta property="og:title" content="Koyori-TTS Nano | 日本語音声合成デモ">
+<meta property="og:description" content="手のひらサイズのマイコンに、日本語の声を。ATOM S3Rで動く音声合成をブラウザで試せます。">
+<meta property="og:image" content="https://koyori.yosbase.dev/assets/koyori-nano.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Koyori-TTS Nano。手のひらサイズのマイコンに、日本語の声を。青緑と朱の糸が波形を描く。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Koyori-TTS Nano | 日本語音声合成デモ">
+<meta name="twitter:description" content="手のひらサイズのマイコンに、日本語の声を。ATOM S3Rで動く音声合成をブラウザで試せます。">
+<meta name="twitter:image" content="https://koyori.yosbase.dev/assets/koyori-nano.png">
+<meta name="twitter:image:alt" content="Koyori-TTS Nano。手のひらサイズのマイコンに、日本語の声を。青緑と朱の糸が波形を描く。">
 <style>
 :root{--ink:#20231f;--paper:#f7f6ef;--orange:#fc572d;--line:#d7d7cb;--muted:#61645d}
 *{box-sizing:border-box}
@@ -28,7 +45,7 @@ h1 span{color:#e94b21}
 .screen{background:radial-gradient(#ffffff14 1px,transparent 1px) 0 0/14px 14px,#202520;color:#eff5dd;border-radius:17px;padding:23px;display:flex;flex-direction:column;justify-content:space-between;min-height:310px}
 .screen small{color:#c4cbbd}
 .status{font-size:12px;display:flex;align-items:center;gap:7px}
-.status:before{content:"";width:8px;height:8px;background:#ff8353;border-radius:50%}
+.status:before{content:"";width:8px;height:8px;background:#c94f42;border-radius:50%}
 .scope{display:block;width:100%;margin:auto}
 .panel{padding:18px 22px;display:flex;flex-direction:column;gap:16px}
 button{font:inherit;font-weight:bold;cursor:pointer;background:none;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;color:inherit}
@@ -82,20 +99,87 @@ header{height:64px}nav a:not(:last-child){display:none}
 @media(prefers-reduced-motion:reduce){.speaking #bars{animation:none}}
 #terms{overflow-wrap:anywhere;background:#fff9e9;border:1px solid #dbcfac;border-radius:16px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.7}
 #terms p{margin:6px 0}#terms a{text-decoration:underline}#terms strong{font-size:18px}
+
+body{font-family:Arial,'Yu Gothic UI',sans-serif}
+header,main,footer{width:min(1120px,91%)}
+.voice{font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap}
+.voice a{font-weight:bold}
+#terms{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0;font-size:14px;margin-top:40px;color:var(--muted)}
+#terms strong{display:block;margin-top:16px;color:var(--ink)}
+#terms strong:first-child{margin:0;font-size:22px}
+.panel{gap:10px;padding:24px;min-width:0}
+#sentence{height:94px}
+#prev,#next{width:34px;height:34px}
+#choices button{height:36px}
+#play{height:54px}
+.intro p{font-size:17px}
+h1{font-size:clamp(38px,6vw,76px)}
+@media(max-width:760px){.panel{padding:16px}.intro p{font-size:14px}#choices{grid-template-columns:repeat(7,minmax(0,1fr))}#choices button{padding:0}.voice{font-size:12px}}
+
+body{--paper:#f8f5ed;--ink:#293d40;--muted:#566663;--line:#dcdad0;--orange:#176866}
+main{max-width:870px}
+.logo rect{fill:var(--orange)}
+.cover{display:flex;align-items:center;margin:50px 0 32px}
+.intro{margin:0;flex:1}
+h1{font-family:Georgia,serif;font-weight:400;letter-spacing:-.06em}
+h1 span{font-style:italic}h1 span,.tag{color:var(--orange)}
+.screen{background:none;color:var(--ink);padding:0;width:29%;min-height:0}
+.screen small{color:inherit;font-size:10px}
+.screen .row:first-child{justify-content:center}.screen small{display:none}
+.scope{order:-1}#bars{stroke:#176866}
+.panel{background:white;border:1px solid var(--line);padding:30px;box-shadow:0 12px 42px #293d4012;border-radius:24px;position:relative}
+#sentence{font-size:26px;background:white;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font-weight:500}
+#play:enabled,#play:enabled:hover{background:var(--orange);color:white;border-radius:32px}
+button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:var(--orange)}
+@media(max-width:760px){.cover{display:block;margin:24px 0 14px}.screen{width:100%;flex-direction:row;align-items:center;justify-content:start}.scope{width:130px;height:65px;margin:0}.panel{padding:16px}h1{font-size:11vw}}
+
+ .panel,#sentence{background:#fffef9}
+ .logo rect{fill:#176866}
+ h1 span,.tag,.voice a,a:hover{color:#c94f42}
+ #bars{stroke:#176866}
+ button:hover:enabled{background:#f8f5ed;border-color:#176866}
+ #play:enabled:hover{background:#293d40}
+ #sentence:focus,button:focus-visible,a:focus-visible{outline-color:#176866}
+ #play:disabled{background:#dcdad0;color:#293d40}
+ .cover{margin:32px 0 24px}
+
+
+
+
+ #terms{margin:6px 0 16px;padding:10px 14px;max-height:8em;overflow:auto;border:1px solid var(--line);border-radius:12px}
+#terms strong:first-child{font-size:15px}
+#terms:target{max-height:none}
+#terms:focus-visible{outline:2px solid var(--orange)}
+@media print{#terms{max-height:none}}
 </style>
 </head>
 <body>
 <header>
 <a class="logo" href="https://koyori.yosbase.dev/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#fc572d"/><path d="M6 16h4l3-9 5 18 4-13 2 4h3" stroke="white" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>Koyori</a>
-<nav><a href="https://koyori.yosbase.dev/">公式サイト</a><a href="#spec">性能</a><a href="#how">仕組み</a><a href="#credits">クレジット</a><a href="https://github.com/yossy79/Koyori-TTS-Nano">GitHub ↗</a></nav>
+<nav><a href="#terms">音声利用条件</a><a href="#spec">性能</a><a href="#how">仕組み</a><a href="#credits">クレジット</a><a href="https://github.com/yossy79/Koyori-TTS-Nano">GitHub ↗</a></nav>
 </header>
 <main>
-<div class="intro">
-<div class="tag">JAPANESE TEXT TO SPEECH</div>
+<div class="cover"><div class="intro">
+<div class="tag">日本語音声合成　 /　 ATOM S3R</div>
 <h1>Koyori-TTS <span>Nano</span></h1>
 <p>マイコンで動く声を、ブラウザで。好きな一文を入力してみてください。</p>
 </div>
-<aside id="terms" aria-label="音声の利用条件">
+<div class="screen">
+<div class="row"><small>Nano</small><span class="status">入力待ち</span></div>
+<svg class="scope" viewBox="0 0 480 170" aria-hidden="true">
+<g id="bars" stroke="#fff" stroke-width="4" stroke-linecap="round"></g>
+<!-- 仮キャラクター -->
+<g transform="translate(240 85) rotate(-7)">
+<rect x="-59" y="-59" width="118" height="118" rx="28" fill="#293d40" stroke="#293d40" stroke-width="2"/>
+<rect x="-48" y="-48" width="96" height="96" rx="19" fill="#176866"/>
+<path d="M-21 -17v17M21 -17v17" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+<path d="M-12 16q12 14 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+<path d="M-34 10h10M24 10h10" stroke="#eab2a1" stroke-width="5" stroke-linecap="round"/>
+</g></svg>
+<div class="row"><small id="track">SAMPLE 02 / 07</small><small>24 kHz · MONO</small></div>
+</div>
+</div><div class="voice">声　つくよみちゃん（非公式）<a href="#terms">利用条件を広げる</a></div>
+<aside tabindex="0" id="terms" aria-label="音声の利用条件">
 <strong>つくよみちゃんの音声利用条件</strong>
 <!-- voice:start -->
 <p>Koyori はソフトウェア名で、話者はつくよみちゃんです。非公式のプロジェクトです。別の合成音声 F2 で事前学習した Large をつくよみちゃんの録音100文で話者適応し、Nano に蒸留しました。</p>
@@ -121,22 +205,9 @@ header{height:64px}nav a:not(:last-child){display:none}
 <p>個人・法人問わず、商用利用に制限はありません。</p>
 <p>禁止事項は商用利用にも適用されます。<a href="licenses.html">モデルの配布条件・出典・ライセンス</a></p>
 <!-- voice:end -->
+<a href="#demo">入力欄へ進む ↓</a>
 </aside>
-<div class="deck" role="region" aria-label="日本語音声デモ">
-<div class="screen">
-<div class="row"><small>Nano</small><span class="status">入力待ち</span></div>
-<svg class="scope" viewBox="0 0 480 170" aria-hidden="true">
-<g id="bars" stroke="#cafa92" stroke-width="4" stroke-linecap="round"></g>
-<g transform="translate(240 85) rotate(-7)">
-<rect x="-59" y="-59" width="118" height="118" rx="28" fill="#111510" stroke="#687066" stroke-width="2"/>
-<rect x="-48" y="-48" width="96" height="96" rx="19" fill="#303930"/>
-<path d="M-21 -17v17M21 -17v17" stroke="#cafa92" stroke-width="10" stroke-linecap="round"/>
-<path d="M-12 16q12 14 24 0" fill="none" stroke="#cafa92" stroke-width="5" stroke-linecap="round"/>
-<path d="M-34 10h10M24 10h10" stroke="#ff8659" stroke-width="5" stroke-linecap="round"/>
-</g></svg>
-<div class="row"><small id="track">SAMPLE 02 / 07</small><small>24 kHz · MONO</small></div>
-</div>
-<div class="panel">
+<div class="panel" id="demo" role="region" aria-label="日本語音声デモ">
 <div class="row"><label for="sentence"><strong>読み上げる文章</strong></label><div class="controls"><button id="prev" aria-label="前の例文">←</button><button id="next" aria-label="次の例文">→</button></div></div>
 <textarea id="sentence" rows="3" maxlength="64" spellcheck="false" placeholder="例：今日はいい天気ですね。">聞こえますか？</textarea>
 <div class="row hint"><span>例文を試す</span><span id="counter"></span></div>
@@ -145,8 +216,7 @@ header{height:64px}nav a:not(:last-child){display:none}
 <div id="message" role="status"></div>
 <div id="result" hidden><audio controls></audio><div class="row hint"><span id="metrics"></span><a id="save" download="koyori.wav">WAV 保存</a></div>
 <div id="reading"></div><button id="edit" hidden>読みを修正</button></div>
-</div></div>
-<p class="note">入力内容は外部に送信されません。1回につき64音素まで。漢字の読みが違うときは、かなで入力してください。</p>
+</div><p class="note">入力内容は外部に送信されません。1回につき64音素まで。漢字の読みが違うときは、かなで入力してください。</p>
 <section id="spec">
 <div class="tag">PERFORMANCE</div>
 <h2>ATOM S3R での合成性能（旧モデル参考値）</h2>

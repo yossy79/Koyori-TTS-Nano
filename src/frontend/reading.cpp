@@ -308,6 +308,12 @@ int convert(const string& text,float* out,string& kana,string& seq,string& err,s
   while(end<n&&ids[end]>2)++end;
   bool ask=end<n&&ids[end]==2;
   question|=ask;
+  // Use the flat (:0) contour for an isolated greeting. Respect tagged spans.
+  if(end-start==5 && std::all_of(forced+start,forced+end,[](int k){return k==0;})){
+   Text phrase;
+   for(int i=start;i<end;i++)phrase+=moras[ids[i]].key;
+   if(phrase==U"コンニチワ")std::fill(forced+start,forced+end,-2);
+  }
   int ends[cap],groups=0;
   for(int i=start;i<end;i++)if(cut[i]||(!forced[i]&&z[i][1]>0)||i+1==end)ends[groups++]=i+1;
   char prev=0;

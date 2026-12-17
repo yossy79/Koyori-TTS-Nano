@@ -20,6 +20,10 @@ int main(int argc,char** argv) {
   if(argc==2) save.open(argv[1],std::ios::binary);
   const char pause[14400]={};
   assert(!voice.play(push));
+  for(auto greeting:{"こんにちは","こんにちは。","コンニチワ"}){
+    assert(voice.prepare(greeting) && voice.accent()=="コンニチワ↓");
+  }
+  assert(voice.prepare("{こんにちは:1}") && voice.accent()=="コ↓ンニチワ");
   assert(voice.prepare("こんにちは、オンセーゴーセーのデモです。"));
   assert(voice.phoneCount()==33);
   assert(!voice.play(cancel));
