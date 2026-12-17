@@ -41,19 +41,18 @@ for(let i=0;i<60;i++){
 }
 const field=byId('sentence'),play=byId('play'),message=byId('message');
 const statusLight=document.querySelector('.status');
-let worker,context,buffer,source,revision=0,busy=false,reading='';
+let worker,context,source,revision=0,busy=false,reading='';
 function state(label,live=false){
   statusLight.textContent=label;
   statusLight.classList.toggle('live',live);
   play.disabled=busy||!field.value.trim();
-  play.textContent=busy?'合成中…':!!source?'■　停止':buffer?'▶　もう一度再生':'▶　合成して再生';
+  play.textContent=busy?'合成中…':!!source?'■　停止':'▶　合成して再生';
   document.querySelector('.screen').classList.toggle('speaking',!!source);
 }
 function reset(){
   revision++;
   busy=false;
   stopPlayback();
-  buffer=null;
   byId('result').hidden=true;
   byId('counter').textContent=[...field.value].length+' / 64 文字';
   message.textContent='';
@@ -73,7 +72,7 @@ function stopPlayback(){
   source.disconnect();
   source=null;
 }
-function start(){
+function start(buffer){
   const node=context.createBufferSource();
   node.buffer=buffer;
   node.connect(context.destination);
@@ -101,15 +100,15 @@ function init(){
     busy=false;
     if(data.error)return fail(data.error);
     // Play PCM directly. Never create a downloadable audio file or URL.
-    buffer=context.createBuffer(1,data.pcm.length,24000);
+    const buffer=context.createBuffer(1,data.pcm.length,24000);
     const channel=buffer.getChannelData(0);
     for(let i=0;i<channel.length;i++)channel[i]=data.pcm[i]/32768;
     byId('metrics').textContent=data.phones+'音素 · '+Math.round(data.ms)+' ms · '+(data.pcm.length/24000).toFixed(2)+'秒';
-    byId('reading').textContent=data.detail?'推定アクセント　'+data.detail:'実機と同じ音素データを使用';
+    byId('reading').textContent='推定アクセント　'+data.detail;
     reading=data.reading;
     byId('edit').hidden=!data.kanji;
     byId('result').hidden=false;
-    start();
+    start(buffer);
   };
 }
 byId('edit').onclick=()=>{field.value=reading;field.oninput();field.focus()};
@@ -128,14 +127,13 @@ play.onclick=async()=>{
   }
   if(id!==revision)return;
   busy=false;
-  if(buffer){start();return}
   const text=field.value.normalize('NFKC').trim();
   if(!text||!/[\p{L}\p{N}]/u.test(text))return fail('読み上げる文章を入力してください。');
   busy=true;
   state('合成中');
   try{
     if(!worker)init();
-    worker.postMessage({index:samples.findIndex(s=>s.normalize('NFKC')===text),text,id:revision});
+    worker.postMessage({text,id:revision});
   }catch{fail('このブラウザでは合成エンジンを起動できません。')}
 };
 field.addEventListener('keydown',e=>{if(!e.isComposing&&(e.ctrlKey||e.metaKey)&&e.key==='Enter')play.click()});

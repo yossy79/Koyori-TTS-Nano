@@ -26,13 +26,13 @@ for(let x of [0,1,2,3,4,5,6,'今日はいい天気ですね。','こんにちは
  if(x.length===45){if(!(await p.locator('#message').innerText()))throw Error('limit');continue}
  if(!await p.isVisible('#result'))throw Error('no result');
  await p.waitForFunction(()=>source && context.state==='running');
- const samples=await p.evaluate(()=>{
+ await p.evaluate(()=>{
    if(document.querySelector('audio,a[download],#save'))throw Error('download UI');
    const audio=source.buffer;
    if(audio.sampleRate!==24000 || !audio.getChannelData(0).some(v=>v!==0))throw Error('invalid audio');
-   return audio.length;
  });
- if(typeof x==='number' && samples!==[23040,62720,92800,47104,61824,59520,55552][x])throw Error('duration');
+ const accent=await p.innerText('#reading');
+ if(!accent.includes('↓') || (x===1 && !accent.includes('コンニチワ↓')))throw Error('accent');
  if(x===6)await p.setViewportSize({width:1280,height:850});
  if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('overflow')
 }
@@ -43,12 +43,18 @@ if(!/カ|キ|ハ|テ/.test(await p.inputValue('textarea')))throw Error('reading'
 await p.click('#play');
 await p.waitForFunction(()=>source && !document.querySelector('#result').hidden);
 await p.click('#play');
-await p.waitForFunction(()=>!source && buffer);
+await p.waitForFunction(()=>!source);
+await p.evaluate(()=>{
+  window.synthesisRequests=0;
+  const post=worker.postMessage.bind(worker);
+  worker.postMessage=(...args)=>{window.synthesisRequests++;post(...args)};
+});
 await p.click('#play');
 await p.waitForFunction(()=>!!source);
+if(await p.evaluate(()=>window.synthesisRequests)!==1)throw Error('replay skipped synthesis');
 await p.waitForFunction(()=>!source);
 await p.fill('textarea','こんにちは');
-if(await p.evaluate(()=>!!buffer))throw Error('stale audio');
+if(await p.isVisible('#result'))throw Error('stale result');
 await p.click('#play');
 await p.waitForFunction(()=>document.querySelector('#reading').textContent.includes('コンニチワ↓'));
 await p.click('#how summary');

@@ -226,7 +226,7 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 <p>Koyori-TTS は、文字で書いた日本語を声に変える音声合成エンジンです。たとえば、温度計に「ただいまの気温は、にじゅうさんどです」と話してほしいとき。気温が変わるたびに、その数字に合わせて声を作れます。</p>
 <h3>小さな機器の中で話せる Nano</h3>
 <p>Nano は、Koyori-TTS をマイコンで動かすための軽量版です。学習のときに大きなモデル（Large）から話し方を学び、使うときはマイコンの中で声を作ります。音声合成のためにサーバーへ接続する必要はありません。</p>
-<p>このページでは、お使いの端末で Nano が動きます。自由入力で「こんにちは」と「こんにちは？」を聞き比べてみてください。実機デモの ATOM S3R では、あらかじめ読みを用意した7つの例文を同じモデルで合成します。</p>
+<p>このページでは、お使いの端末で Nano が動きます。例文も自由入力も、再生のたびに読みとアクセントを推定して合成します。自由入力で「こんにちは」と「こんにちは？」を聞き比べてみてください。実機デモの ATOM S3R では、あらかじめ読みを用意した7つの例文を同じモデルで合成します。</p>
 <details>
 <summary>「こんにちは」が声になるまで</summary>
 <div class="steps">
@@ -250,7 +250,7 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 </section>
 </main>
 <footer><strong>Koyori-TTS Nano</strong><a href="https://github.com/yossy79/Koyori-TTS-Nano">ソースコード ↗</a></footer>
-<script src="assets/nano.js"></script>
-<script src="engine.js"></script>
-<script src="app.js"></script>
+<script src="assets/nano.js?v=dynamic1"></script>
+<script src="engine.js?v=dynamic1"></script>
+<script src="app.js?v=dynamic1"></script>
 </body></html>

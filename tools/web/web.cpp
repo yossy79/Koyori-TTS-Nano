@@ -19,17 +19,13 @@ API(text) char* text(){return input;}
 API(pcm) int16_t* pcm(){return output;}
 API(detail) const char* detail(){return err.empty()?accent.c_str():err.c_str();}
 API(phones) int phones(){return phonesCount;}
-API(render) int render(int index){
+API(render) int render(){
  count=0;
  err.clear();kana.clear();seq.clear();accent.clear();
- koyori::Input e{};
- if(index>=0 && index<7)e=koyori::example(index);
- else{
-  int n=reading::convert(input,features,kana,seq,err,&accent);
-  if(n<1)return -1;
-  if(n>64)return -2;
-  e={features,n};
- }
+ int n=reading::convert(input,features,kana,seq,err,&accent);
+ if(n<1)return -1;
+ if(n>64)return -2;
+ koyori::Input e{features,n};
  phonesCount=e.n;
  if(!koyori::render(e,send))return -3;
  return count;

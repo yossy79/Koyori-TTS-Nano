@@ -9,11 +9,11 @@ function nanoWorker() {
     instance.exports._initialize();
     return instance.exports;
   }
-  self.onmessage = async ({data:{index,text,id}}) => {
+  self.onmessage = async ({data:{text,id}}) => {
     try {
       const e=await (engine ||= init());
       const start=performance.now();
-      const kanji=index<0 && /\p{Script=Han}/u.test(text);
+      const kanji=/\p{Script=Han}/u.test(text);
       let reading=text;
       if(kanji){
         reading=text.split(/([、。？！?!,，\n]+)/).map(s=>{
@@ -26,7 +26,7 @@ function nanoWorker() {
       const input=encoder.encode(reading+'\0');
       if(input.length>1025)throw Error('文を短くしてください。');
       new Uint8Array(e.memory.buffer,e.text(),input.length).set(input);
-      const n=e.render(index);
+      const n=e.render();
       const bytes=new Uint8Array(e.memory.buffer,e.detail(),Math.min(2048,e.memory.buffer.byteLength-e.detail()));
       const detail=decoder.decode(bytes.subarray(0,bytes.indexOf(0)));
       if(n===-2 || /exceeds|too long/.test(detail))throw Error('64音素を超えました。文を短くしてお試しください。');
