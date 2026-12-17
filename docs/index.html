@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Koyori-TTS Nano | 日本語音声合成デモ</title>
+<meta name="description" content="ATOM S3Rで動く日本語音声合成エンジン、Koyori-TTS Nano。自由入力の音声合成と実機性能、声が生まれる仕組みを紹介します。">
+<style>
+:root{--ink:#20231f;--paper:#f7f6ef;--orange:#fc572d;--line:#d7d7cb;--muted:#61645d}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.8 Arial,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;margin:0}
+header,main,footer{width:min(1060px,90%);margin:auto}
+header,nav,.row,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:78px;border-bottom:1px solid var(--line)}
+a{color:inherit;text-underline-offset:4px}
+header a{text-decoration:none;font-size:14px;font-weight:700}
+a:hover{color:#b2340a}
+.logo{display:flex;align-items:center;gap:9px;font:bold 24px Arial;letter-spacing:-1px}
+nav{gap:30px}
+.tag,small,.num{font: bold 12px/1.4 ui-monospace,monospace;letter-spacing:1px}
+.tag{color:#ac3513}
+.intro{margin:50px 0 32px}
+h1,h2,p{margin:0}
+h1{font:800 clamp(32px,7vw,82px)/1.1 Arial;letter-spacing:-.066em;margin:10px 0 14px}
+h1 span{color:#e94b21}
+.intro p{font-weight:600;letter-spacing:.03em;text-wrap:pretty}
+.deck{background:#fffef9;border:1px solid var(--line);padding:12px;display:grid;grid-template-columns:1.1fr 1fr;gap:12px;border-radius:26px;box-shadow:0 8px 22px #31290708}
+.screen{background:radial-gradient(#ffffff14 1px,transparent 1px) 0 0/14px 14px,#202520;color:#eff5dd;border-radius:17px;padding:23px;display:flex;flex-direction:column;justify-content:space-between;min-height:310px}
+.screen small{color:#c4cbbd}
+.status{font-size:12px;display:flex;align-items:center;gap:7px}
+.status:before{content:"";width:8px;height:8px;background:#ff8353;border-radius:50%}
+.scope{display:block;width:100%;margin:auto}
+.panel{padding:18px 22px;display:flex;flex-direction:column;gap:16px}
+button{font:inherit;font-weight:bold;cursor:pointer;background:none;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;color:inherit}
+button:hover:enabled{background:#ffe6d9;border-color:var(--orange)}
+button:focus-visible,a:focus-visible{outline:3px solid #087a72;outline-offset:3px}
+.controls{gap:8px}
+.num{color:#62635c}
+#sentence{font-size:clamp(20px,2.25vw,27px);line-height:1.55;font-weight:bold;flex:1;min-height:3.1em;display:flex;align-items:center}
+#choices{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+#choices button{width:100%;border-radius:9px;font:600 14px monospace}
+button[aria-pressed=true]{background:var(--ink);color:white}
+#choices button[aria-pressed=true]:hover{background:var(--ink)}
+#play{width:100%;border-radius:12px;height:50px;background:#ffd9c8;border:0;color:#853514;cursor:not-allowed}
+.note{font-size:14px;color:var(--muted);margin:15px 0 0}
+section{margin:66px 0}
+h2{font-size:26px;letter-spacing:-.03em;margin:5px 0 20px}
+.stats,.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.stats div,article{border-top:1px solid #aaa99e;padding:18px 0 0}
+.stats strong{display:block;font:700 44px/1.3 Arial;letter-spacing:-2px}
+.stats span{font-size:20px;letter-spacing:0}
+h3{font-size:19px;margin:6px 0}
+article p,#credits p{color:var(--muted);font-size:15px}
+#credits{border-top:1px solid var(--line);padding-top:30px}
+footer{padding:24px 0;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:760px){
+header{height:64px}nav a:not(:last-child){display:none}
+.intro{margin:30px 0 20px}.intro p{font-size:14px}
+.deck,.steps{grid-template-columns:1fr}.deck{padding:8px;gap:0}
+.screen{padding:14px;min-height:0}.scope{height:112px}
+.panel{padding:14px 8px 8px;gap:12px}
+.stats{grid-template-columns:1fr;gap:14px}.stats div{display:flex;align-items:center;justify-content:space-between;padding-top:12px}
+.stats strong{font-size:32px}section{margin:42px 0}h2{font-size:23px}
+}
+
+.deck>*{min-width:0}
+.panel{gap:12px}
+#sentence{resize:vertical;display:block;flex:none;width:100%;padding:12px 14px;border:1px solid #b9beb1;border-radius:12px;background:#fafaf5;color:inherit;font-family:inherit;font-size:20px;line-height:1.5}
+#sentence:focus{outline:2px solid #087a72}
+#play:enabled{background:var(--orange);color:#201b13;cursor:pointer}
+#play:hover:enabled{background:#ff774d}
+.hint,#reading,#message,#edit{font-size:13px;color:#50554b}
+#message:empty{display:none}
+#message{color:#a13010}
+#result audio{width:100%;height:38px}
+#save{white-space:nowrap}
+#reading{overflow-wrap:anywhere;margin-top:6px}
+#edit{border-radius:8px;width:auto;height:auto;padding:4px 9px}
+.status.live:before{background:#cafa92}
+.speaking #bars{transform-origin:center;animation:pulse .38s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scaleY(.5)}to{transform:scaleY(1.18)}}
+@media(prefers-reduced-motion:reduce){.speaking #bars{animation:none}}
+#terms{overflow-wrap:anywhere;background:#fff9e9;border:1px solid #dbcfac;border-radius:16px;padding:16px 20px;margin:20px 0;font-size:16px;line-height:1.7}
+#terms p{margin:6px 0}#terms a{text-decoration:underline}#terms strong{font-size:18px}
+</style>
+</head>
+<body>
+<header>
+<a class="logo" href="https://koyori.yosbase.dev/"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#fc572d"/><path d="M6 16h4l3-9 5 18 4-13 2 4h3" stroke="white" stroke-width="2.6" fill="none" stroke-linejoin="round"/></svg>Koyori</a>
+<nav><a href="https://koyori.yosbase.dev/">公式サイト</a><a href="#spec">性能</a><a href="#how">仕組み</a><a href="#credits">クレジット</a><a href="https://github.com/yossy79/Koyori-TTS-Nano">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+<div class="tag">JAPANESE TEXT TO SPEECH</div>
+<h1>Koyori-TTS <span>Nano</span></h1>
+<p>マイコンで動く声を、ブラウザで。好きな一文を入力してみてください。</p>
+</div>
+<aside id="terms" aria-label="音声の利用条件">
+<strong>つくよみちゃんの音声利用条件</strong>
+<!-- voice:start -->
+<p>Koyori はソフトウェア名で、話者はつくよみちゃんです。非公式のプロジェクトです。別の合成音声 F2 で事前学習した Large をつくよみちゃんの録音100文で話者適応し、Nano に蒸留しました。</p>
+<p>本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。</p>
+<p>■つくよみちゃんコーパス（CV.夢前黎）</p>
+<p><a href="https://tyc.rei-yumesaki.net/material/corpus/">https://tyc.rei-yumesaki.net/material/corpus/</a></p>
+<strong>【禁止事項】</strong>
+<p>出力した音声を次の目的で使用することを禁止します。</p>
+<p>■人を批判・攻撃すること。（「批判・攻撃」の定義は、つくよみちゃんキャラクターライセンス https://tyc.rei-yumesaki.net/about/terms/#condition3 に準じます）</p>
+<p>■特定の政治的立場・宗教・思想への賛同または反対を呼びかけること。</p>
+<p>■刺激の強い表現をゾーニングなしで公開すること。</p>
+<p>■他者に対して二次利用を許可する形で公開すること。（出力した音声を素材として配布・販売する、出力した音声を用いて新たな音声合成ソフト類を作り他者に使用させるなど、つくよみちゃん（CV.夢前黎）の声質を他者が利用できるようにする行為全般を含みます）</p>
+<p>■Koyori-TTS Nano本体の利用規約に違反すること。</p>
+<strong>【クレジット表記について】</strong>
+<p>Koyori-TTS Nano本体と、Koyori-TTS Nanoに付属するつくよみちゃんの話者モデルについては、クレジット表記を行っていただくかどうかは任意です。</p>
+<p>▼記載していただける場合の例▼</p>
+<p>Koyori-TTS Nano:つくよみちゃん</p>
+<p>音声だけでなく、つくよみちゃんのキャラクターデザインや商標をご利用になりたい場合は、つくよみちゃんキャラクターライセンスに従ってクレジット表記をお願いいたします。</p>
+<p><a href="https://tyc.rei-yumesaki.net/about/terms/">https://tyc.rei-yumesaki.net/about/terms/</a></p>
+<strong>【商用利用について】</strong>
+<p>個人・法人問わず、商用利用に制限はありません。</p>
+<p>禁止事項は商用利用にも適用されます。<a href="licenses.html">モデルの配布条件・出典・ライセンス</a></p>
+<!-- voice:end -->
+</aside>
+<div class="deck" role="region" aria-label="日本語音声デモ">
+<div class="screen">
+<div class="row"><small>Nano</small><span class="status">入力待ち</span></div>
+<svg class="scope" viewBox="0 0 480 170" aria-hidden="true">
+<g id="bars" stroke="#cafa92" stroke-width="4" stroke-linecap="round"></g>
+<g transform="translate(240 85) rotate(-7)">
+<rect x="-59" y="-59" width="118" height="118" rx="28" fill="#111510" stroke="#687066" stroke-width="2"/>
+<rect x="-48" y="-48" width="96" height="96" rx="19" fill="#303930"/>
+<path d="M-21 -17v17M21 -17v17" stroke="#cafa92" stroke-width="10" stroke-linecap="round"/>
+<path d="M-12 16q12 14 24 0" fill="none" stroke="#cafa92" stroke-width="5" stroke-linecap="round"/>
+<path d="M-34 10h10M24 10h10" stroke="#ff8659" stroke-width="5" stroke-linecap="round"/>
+</g></svg>
+<div class="row"><small id="track">SAMPLE 02 / 07</small><small>24 kHz · MONO</small></div>
+</div>
+<div class="panel">
+<div class="row"><label for="sentence"><strong>読み上げる文章</strong></label><div class="controls"><button id="prev" aria-label="前の例文">←</button><button id="next" aria-label="次の例文">→</button></div></div>
+<textarea id="sentence" rows="3" maxlength="64" spellcheck="false" placeholder="例：今日はいい天気ですね。">聞こえますか？</textarea>
+<div class="row hint"><span>例文を試す</span><span id="counter"></span></div>
+<div id="choices" role="group" aria-label="例文番号"></div>
+<button id="play">▶　合成して再生</button>
+<div id="message" role="status"></div>
+<div id="result" hidden><audio controls></audio><div class="row hint"><span id="metrics"></span><a id="save" download="koyori.wav">WAV 保存</a></div>
+<div id="reading"></div><button id="edit" hidden>読みを修正</button></div>
+</div></div>
+<p class="note">入力内容は外部に送信されません。1回につき64音素まで。漢字の読みが違うときは、かなで入力してください。</p>
+<section id="spec">
+<div class="tag">PERFORMANCE</div>
+<h2>ATOM S3R での合成性能（旧モデル参考値）</h2>
+<div class="stats"><div>1秒の声を作る時間<strong>0.41 <span>秒</span></strong></div><div>サンプリング周波数<strong>24 <span>kHz</span></strong></div><div>1文の上限<strong>64 <span>音素</span></strong></div></div>
+<p class="note">旧版 Nano で6文を各2回合成したとき、合成時間の合計を音声の長さの合計で割った値（RTF）は 0.4062 でした。音素データから波形を作るまでの実機測定値です。</p>
+</section>
+<section id="how">
+<div class="tag">HOW IT WORKS</div>
+<h2>Nano が LF-DDSP で声を作る仕組み</h2>
+<p>学習時は、F2 の合成音声7,647件とつくよみちゃんの録音100文で学んだ Large が教師です。Nano は教師が予測した音の長さと声の変化を学びました。ブラウザでは読み・アクセント推定、Nano、LF-DDSP が端末内で動きます。</p>
+<div class="steps">
+<article><span class="tag">01</span><h3>音の並びを受け取る</h3><p>「か」なら子音の /k/ と母音の /a/。こうした音の単位を音素と呼びます。実機デモでは、あらかじめ音素に変換した例文を使います。</p></article>
+<article><span class="tag">02</span><h3>声の変化を予測する</h3><p>AI が前後の音から発音の長さを決め、音素ごとに5つの時点で声の高さや響きを予測します。その間をなめらかにつないで、約5.3ミリ秒ごとに発声器を調整します。</p></article>
+<article><span class="tag">03</span><h3>マイコンで声を作る</h3><p>発声器が声帯の振動を模した音と息のような雑音を混ぜ、口や喉の響きを加えます。できた音から順番にスピーカーへ送ります。</p></article>
+</div>
+</section>
+<section id="credits">
+<div class="tag">CREDITS</div><h2>音声資料と配布範囲</h2>
+<p>Nano F2 の音響学習には <a href="https://huggingface.co/datasets/gachimoto/tiny-voca-ja">tiny-voca-ja dataset, gachimoto</a> の合成音声と<a href="https://tyc.rei-yumesaki.net/material/corpus/">つくよみちゃんコーパス Vol.1</a>（CV. 夢前黎、© 夢前黎）を使用しました。台本の一部は Tatoeba とその投稿者によるものです（CC BY 2.0 FR）。<a href="licenses.html">出典一覧</a>。Koyori-TTS Nano は非公式のプロジェクトです。</p>
+<p>デモに含まれる重み・読み推定器・音源テーブルの改変や再配布には<a href="licenses.html">Koyori Model License 1.0</a>が適用されます。派生版と再配布先にもつくよみちゃん由来の部分についてコーパス規約の遵守と継承を義務付けてください。</p>
+<p>鑑賞用の完成作品と、再利用できる音声素材は扱いが異なります。画像や商標には<a href="https://tyc.rei-yumesaki.net/about/terms/">キャラクターライセンス</a>が適用されます。<a href="https://tyc.rei-yumesaki.net/material/corpus/">原規約第③項</a>をご確認ください。</p>
+</section>
+</main>
+<footer><strong>Koyori-TTS Nano</strong><a href="https://github.com/yossy79/Koyori-TTS-Nano">ソースコード ↗</a></footer>
+<script src="assets/nano.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body></html>
