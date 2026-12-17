@@ -150,7 +150,13 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 
  #terms{margin:6px 0 16px;padding:10px 14px;max-height:8em;overflow:auto;border:1px solid var(--line);border-radius:12px}
 #terms strong:first-child{font-size:15px}
-#terms:target{max-height:none}
+#terms:target{max-height:none;scroll-margin-top:64px}
+#voice{scroll-margin-top:16px;align-items:center}
+#voice a{padding:8px 0}
+#voice:has(+ #terms:target) a[href="#terms"],
+#voice:not(:has(+ #terms:target)) a[href="#voice"],
+#terms:not(:target) .terms-close{display:none}
+.terms-close{display:inline-block;margin-right:20px;padding:8px 0}
 #terms:focus-visible{outline:2px solid var(--orange)}
 @media print{#terms{max-height:none}}
 #how>p{max-width:46em;line-height:2;margin:12px 0}
@@ -185,7 +191,7 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 </g></svg>
 <div class="row"><small id="track">SAMPLE 02 / 07</small><small>24 kHz · MONO</small></div>
 </div>
-</div><div class="voice">声　つくよみちゃん（非公式）<a href="#terms">利用条件を広げる</a></div>
+</div><div class="voice" id="voice"><span>声　つくよみちゃん（非公式）</span><a href="#terms">利用条件を広げる</a><a href="#voice">利用条件を閉じる</a></div>
 <aside tabindex="0" id="terms" aria-label="音声の利用条件">
 <strong>つくよみちゃんの音声利用条件</strong>
 <!-- voice:start -->
@@ -212,7 +218,7 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 <p>個人・法人問わず、商用利用に制限はありません。</p>
 <p>禁止事項は商用利用にも適用されます。<a href="licenses.html">モデルの配布条件・出典・ライセンス</a></p>
 <!-- voice:end -->
-<a href="#demo">入力欄へ進む ↓</a>
+<a class="terms-close" href="#voice">利用条件を閉じる</a><a href="#demo">入力欄へ進む ↓</a>
 </aside>
 <div class="panel" id="demo" role="region" aria-label="日本語音声デモ">
 <div class="row"><label for="sentence"><strong>読み上げる文章</strong></label><div class="controls"><button id="prev" aria-label="前の例文">←</button><button id="next" aria-label="次の例文">→</button></div></div>

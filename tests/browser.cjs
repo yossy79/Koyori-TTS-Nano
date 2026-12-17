@@ -7,6 +7,17 @@ p.on('console',m=>console.log(m.text()));p.on('pageerror',console.error);
 p.on('request',r=>{if(/^https?:/.test(r.url()))throw Error(r.url())});
 await p.goto(require('url').pathToFileURL(require('path').resolve('docs/index.html')).href);
 const terms=p.locator('#terms');
+for(const width of [1280,390]){
+ await p.setViewportSize({width,height:850});
+ const compact=await terms.evaluate(el=>el.clientHeight);
+ for(const close of ['#voice a[href="#voice"]','#terms .terms-close']){
+  await p.click(width===1280?'nav a[href="#terms"]':'#voice a[href="#terms"]');
+  if(await terms.evaluate(el=>el.clientHeight)<=compact)throw Error('terms did not expand');
+  await p.click(close);
+  if(await terms.evaluate(el=>el.clientHeight)!==compact || !await p.isVisible('#voice a[href="#terms"]'))
+   throw Error('terms did not collapse');
+ }
+}
 if(!await terms.isVisible() || !(await terms.innerText()).includes('夢前黎') ||
    !await p.evaluate(()=>document.querySelector('#terms').getBoundingClientRect().bottom<=document.querySelector('#play').getBoundingClientRect().top))
  throw Error('Missing visible voice terms before playback');
