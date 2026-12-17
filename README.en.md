@@ -58,7 +58,7 @@ The [Koyori Model License 1.0](models/LICENSE.md) permits commercial use, modifi
 
 ## Browser demo
 
-Open [docs/index.html](docs/index.html) locally after cloning the repository. Keep the entire docs directory together. Choose a preset or enter a short Japanese sentence. The browser estimates readings for kanji. You can edit the reading in kana. Synthesis runs locally in WebAssembly and produces downloadable mono PCM WAV files. The input limit is 64 characters and 64 phonemes.
+Open [docs/index.html](docs/index.html) locally after cloning the repository. Keep the entire docs directory together. Choose a preset or enter a short Japanese sentence. The browser estimates readings for kanji. You can edit the reading in kana. Synthesis runs locally in WebAssembly and plays audio directly via Web Audio. The input limit is 64 characters and 64 phonemes.
 
 ## Microcontroller
 

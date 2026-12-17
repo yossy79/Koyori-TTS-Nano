@@ -22,4 +22,4 @@ npm install --prefix .build playwright-core --ignore-scripts
 node tests/browser.cjs
 ~~~
 
-画面幅390pxと1280px、例文のサンプル数、かな・漢字入力、長文拒否、読み修正、ダウンロードを検査する。実機との波形完全一致やSafariの動作は未検証。
+画面幅390pxと1280px、例文のサンプル数、かな・漢字入力、長文拒否、読み修正、Web Audio での停止・再再生、保存リンクがないことを検査する。実機との波形完全一致やSafariの動作は未検証。

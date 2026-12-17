@@ -1,4 +1,4 @@
-const {chromium}=require('../.build/node_modules/playwright-core'),fs=require('fs');
+const {chromium}=require('../.build/node_modules/playwright-core');
 (async()=>{
 const b=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
 try{
@@ -25,11 +25,14 @@ for(let x of [0,1,2,3,4,5,6,'今日はいい天気ですね。','こんにちは
  console.log(x,await p.locator('#message').innerText(),await p.locator('#metrics').innerText(),await p.locator('#reading').innerText());
  if(x.length===45){if(!(await p.locator('#message').innerText()))throw Error('limit');continue}
  if(!await p.isVisible('#result'))throw Error('no result');
- await p.waitForFunction(()=>document.querySelector('audio').currentTime>0,null,{timeout:3000});
- let wav=await p.evaluate(async()=>Array.from(new Uint8Array(await (await fetch(document.querySelector('#save').href)).arrayBuffer())));
- fs.writeFileSync('.build/check-'+(typeof x==='number'?x:'custom'+x.length)+'.wav',Buffer.from(wav));
- if(typeof x==='number' && wav.length!==44+2*[23040,62720,92800,47104,61824,59520,55552][x])throw Error('duration');
- if(!wav.slice(44).some(v=>v!==0))throw Error('silent');
+ await p.waitForFunction(()=>source && context.state==='running');
+ const samples=await p.evaluate(()=>{
+   if(document.querySelector('audio,a[download],#save'))throw Error('download UI');
+   const audio=source.buffer;
+   if(audio.sampleRate!==24000 || !audio.getChannelData(0).some(v=>v!==0))throw Error('invalid audio');
+   return audio.length;
+ });
+ if(typeof x==='number' && samples!==[23040,62720,92800,47104,61824,59520,55552][x])throw Error('duration');
  if(x===6)await p.setViewportSize({width:1280,height:850});
  if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('overflow')
 }
@@ -38,10 +41,18 @@ await p.click('#play');
 await p.click('#edit');
 if(!/カ|キ|ハ|テ/.test(await p.inputValue('textarea')))throw Error('reading');
 await p.click('#play');
-await p.waitForSelector('#save');
-const download=p.waitForEvent('download');
-await p.click('#save');
-if((await download).suggestedFilename()!=='koyori.wav')throw Error('download');
+await p.waitForFunction(()=>source && !document.querySelector('#result').hidden);
+await p.click('#play');
+await p.waitForFunction(()=>!source && buffer);
+await p.click('#play');
+await p.waitForFunction(()=>!!source);
+await p.waitForFunction(()=>!source);
+await p.fill('textarea','こんにちは');
+if(await p.evaluate(()=>!!buffer))throw Error('stale audio');
+await p.click('#play');
+await p.waitForFunction(()=>document.querySelector('#reading').textContent.includes('コンニチワ↓'));
+await p.click('#how summary');
+if(!await p.isVisible('#how article'))throw Error('missing explanation');
 console.log('PASS');
 }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

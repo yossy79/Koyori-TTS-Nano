@@ -40,24 +40,20 @@ for(let i=0;i<60;i++){
   byId('bars').append(line);
 }
 const field=byId('sentence'),play=byId('play'),message=byId('message');
-const player=document.querySelector('audio'),statusLight=document.querySelector('.status');
-let worker,url,revision=0,busy=false,reading='';
+const statusLight=document.querySelector('.status');
+let worker,context,buffer,source,revision=0,busy=false,reading='';
 function state(label,live=false){
   statusLight.textContent=label;
   statusLight.classList.toggle('live',live);
   play.disabled=busy||!field.value.trim();
-  play.textContent=busy?'合成中…':!player.paused?'■　停止':url?'▶　もう一度再生':'▶　合成して再生';
-  document.querySelector('.screen').classList.toggle('speaking',!player.paused);
+  play.textContent=busy?'合成中…':!!source?'■　停止':buffer?'▶　もう一度再生':'▶　合成して再生';
+  document.querySelector('.screen').classList.toggle('speaking',!!source);
 }
 function reset(){
   revision++;
   busy=false;
-  player.pause();
-  player.removeAttribute('src');
-  player.load();
-  if(url)URL.revokeObjectURL(url);
-  url=null;
-  byId('save').removeAttribute('href');
+  stopPlayback();
+  buffer=null;
   byId('result').hidden=true;
   byId('counter').textContent=[...field.value].length+' / 64 文字';
   message.textContent='';
@@ -70,17 +66,26 @@ field.oninput=()=>{
   Array.from(byId('choices').children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===match)));
   if(match>=0)current=match;
 };
-function wav(pcm){
-  const header=new DataView(new ArrayBuffer(44));
-  function write(i,s){for(const c of s)header.setUint8(i++,c.charCodeAt(0))}
-  write(0,'RIFF');write(8,'WAVEfmt ');write(36,'data');
-  for(const [pos,v] of [[4,36+pcm.byteLength],[16,16],[24,24000],[28,48000],[40,pcm.byteLength]])header.setUint32(pos,v,true);
-  for(const [pos,v] of [[20,1],[22,1],[32,2],[34,16]])header.setUint16(pos,v,true);
-  return new Blob([header,pcm],{type:'audio/wav'});
+function stopPlayback(){
+  if(!source)return;
+  source.onended=null;
+  source.stop();
+  source.disconnect();
+  source=null;
 }
 function start(){
-  const id=revision;
-  player.play().catch(()=>{if(id===revision&&player.paused)message.textContent='下のプレイヤーから再生してください。'});
+  const node=context.createBufferSource();
+  node.buffer=buffer;
+  node.connect(context.destination);
+  node.onended=()=>{
+    node.disconnect();
+    if(source!==node)return;
+    source=null;
+    state('合成完了',true);
+  };
+  source=node;
+  node.start();
+  state('再生中',true);
 }
 function fail(msg){
   busy=false;
@@ -95,23 +100,35 @@ function init(){
     if(data.id!==revision)return;
     busy=false;
     if(data.error)return fail(data.error);
-    url=URL.createObjectURL(wav(data.pcm));
-    player.src=url;
-    byId('save').href=url;
+    // Play PCM directly. Never create a downloadable audio file or URL.
+    buffer=context.createBuffer(1,data.pcm.length,24000);
+    const channel=buffer.getChannelData(0);
+    for(let i=0;i<channel.length;i++)channel[i]=data.pcm[i]/32768;
     byId('metrics').textContent=data.phones+'音素 · '+Math.round(data.ms)+' ms · '+(data.pcm.length/24000).toFixed(2)+'秒';
     byId('reading').textContent=data.detail?'推定アクセント　'+data.detail:'実機と同じ音素データを使用';
     reading=data.reading;
     byId('edit').hidden=!data.kanji;
     byId('result').hidden=false;
-    state('合成完了',true);
     start();
   };
 }
 byId('edit').onclick=()=>{field.value=reading;field.oninput();field.focus()};
-play.onclick=()=>{
+play.onclick=async()=>{
+  if(busy)return;
   message.textContent='';
-  if(!player.paused){player.pause();player.currentTime=0;return}
-  if(url){player.currentTime=0;start();return}
+  if(source){stopPlayback();state('停止中');return}
+  const id=revision;
+  busy=true;
+  try{
+    context??=new AudioContext();
+    await context.resume();
+  }catch{
+    if(id===revision)fail('音声を再生できません。ブラウザの音声設定を確認してください。');
+    return;
+  }
+  if(id!==revision)return;
+  busy=false;
+  if(buffer){start();return}
   const text=field.value.normalize('NFKC').trim();
   if(!text||!/[\p{L}\p{N}]/u.test(text))return fail('読み上げる文章を入力してください。');
   busy=true;
@@ -121,7 +138,5 @@ play.onclick=()=>{
     worker.postMessage({index:samples.findIndex(s=>s.normalize('NFKC')===text),text,id:revision});
   }catch{fail('このブラウザでは合成エンジンを起動できません。')}
 };
-player.onplaying=()=>state('再生中',true);
-player.onpause=()=>{if(url)state('合成完了',true)};
 field.addEventListener('keydown',e=>{if(!e.isComposing&&(e.ctrlKey||e.metaKey)&&e.key==='Enter')play.click()});
 select(current);
