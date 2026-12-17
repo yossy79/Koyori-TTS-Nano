@@ -11,7 +11,7 @@ int main(){
  test("/terms","OK terms",0);
  assert(Serial.tx.find("二次利用")!=std::string::npos);
  test("/info","OK Nano",0);
- test("p こんにちは、こよりです。","OK phones=22",0);
+ test("p こんにちは、オンセーゴーセーのデモです。","OK phones=33",0);
  test("今日は","ERR",0);
  test(std::string(1200,'a'),"ERR line too long",0);
  test("ESP32は3.3Vです。","OK phones=39",64896);

@@ -77,7 +77,7 @@ void loop() {
   static std::string line;
   static bool overflow = false;
   M5.update();
-  if (M5.BtnA.wasClicked()) request("こんにちは、こよりです。");
+  if (M5.BtnA.wasClicked()) request("こんにちは、オンセーゴーセーのデモです。");
   while (Serial.available()) {
     int c = Serial.read();
     if (c < 0) break;

@@ -3,6 +3,7 @@ message: "Please cite the software and identify the model and commit used."
 title: "Koyori-TTS Nano"
 type: software
 authors:
+  - name: "yossy"
   - name: "Koyori-TTS Nano contributors"
 repository-code: "https://github.com/yossy79/Koyori-TTS-Nano"
 url: "https://koyori.yosbase.dev/"

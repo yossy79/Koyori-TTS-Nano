@@ -14,7 +14,7 @@
 
 自作コードの再配布時にはライセンス本文を添付し、該当する著作権・帰属表示を保持してください。変更したファイルには変更した旨を明示してください。詳細は Apache-2.0 第4条を参照してください。
 
-技術解説の表示例は「Koyori-TTS Nano contributors, [Koyori-TTS Nano](https://github.com/yossy79/Koyori-TTS-Nano), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、一部改変」です。改変の有無は実際の利用に合わせてください。
+技術解説の表示例は「yossy and Koyori-TTS Nano contributors, [Koyori-TTS Nano](https://github.com/yossy79/Koyori-TTS-Nano), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)、一部改変」です。改変の有無は実際の利用に合わせてください。
 
 ## Scope in English
 

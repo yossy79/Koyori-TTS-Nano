@@ -11,5 +11,5 @@
   "fft": 512,
   "variant": "F2",
   "checkpoint_sha256": "61f95a47fcd6a93eda744ef754336fa264ffd33fb07677acca0c82760d088acb",
-  "model_inc_sha256_lf": "9be3b9db4fa3fbe9316e075734f88e8d3817fa7c7b393a89d6d0405e742bcf6f"
+  "model_inc_sha256_lf": "7c1ce35470777dc89b50edaf0721fd240206ec1b26f4c952e71b54422752512f"
 }

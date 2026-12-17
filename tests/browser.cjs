@@ -12,7 +12,7 @@ if(!await terms.isVisible() || !(await terms.innerText()).includes('夢前黎') 
  throw Error('Missing visible voice terms before playback');
 const policy=await b.newPage({viewport:{width:390,height:850}})
 await policy.goto(await p.locator('#terms a[href="licenses.html"]').evaluate(a=>a.href))
-for(const key of ['voice','model','dictionary','apache']){
+for(const key of ['voice','model','dictionary','wasm','apache']){
  if(!await policy.locator('#'+key).isVisible())throw Error('Missing license section '+key)
 }
 if(await policy.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('License page overflow')
@@ -28,7 +28,7 @@ for(let x of [0,1,2,3,4,5,6,'今日はいい天気ですね。','こんにちは
  await p.waitForFunction(()=>document.querySelector('audio').currentTime>0,null,{timeout:3000});
  let wav=await p.evaluate(async()=>Array.from(new Uint8Array(await (await fetch(document.querySelector('#save').href)).arrayBuffer())));
  fs.writeFileSync('.build/check-'+(typeof x==='number'?x:'custom'+x.length)+'.wav',Buffer.from(wav));
- if(typeof x==='number' && wav.length!==44+2*[23040,43520,92800,47104,61824,59520,55552][x])throw Error('duration');
+ if(typeof x==='number' && wav.length!==44+2*[23040,62720,92800,47104,61824,59520,55552][x])throw Error('duration');
  if(!wav.slice(44).some(v=>v!==0))throw Error('silent');
  if(x===6)await p.setViewportSize({width:1280,height:850});
  if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))throw Error('overflow')

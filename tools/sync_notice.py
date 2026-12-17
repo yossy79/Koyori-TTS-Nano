@@ -51,8 +51,11 @@ sections = [
     ('sources','出典','THIRD_PARTY_NOTICES.md'),
     ('dictionary','辞書の権利表示','models/frontend/DICTIONARY-COPYING.txt'),
     ('notice','コードの帰属','NOTICE'),
+    ('wasm','WebAssembly','WASM-NOTICES.txt'),
     ('apache','Apache License 2.0','LICENSE')]
 anchors = {f:'#'+key for key,title,f in sections}
+update('docs/tatoeba.tsv', (ROOT/'models/nano/tatoeba.tsv').read_text('utf8'))
+anchors['models/nano/tatoeba.tsv']='tatoeba.tsv'
 parts.append('<nav>'+''.join(f'<a href="#{key}">{title}</a>' for key,title,f in sections)+'</nav>')
 
 def link(match):

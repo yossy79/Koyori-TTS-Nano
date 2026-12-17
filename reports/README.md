@@ -7,6 +7,10 @@
 | Koyori-TTS 基礎研究報告 | [PDF](Koyori-TTS_Foundations_ja_v0.6.pdf) |
 | Koyori-TTS Nano 技術報告書 | [PDF](Koyori-TTS-Nano_Technical_Report_ja_v0.6.pdf) |
 
+## 配布版の利用条件
+
+両報告書は研究時点の構成・測定記録です。現行版の音声付き作品の公開・製品販売では、[音声利用条件](../NOTICE.md)に従い、Koyori-TTS Nano、開発者 yossy、話者つくよみちゃんを表示してください。モデルの組み込み・配布には[モデル配布条件](../models/LICENSE.md)も適用されます。
+
 ## 読む順序
 
 - 声を数値で表す考え方から知りたい場合は、基礎研究報告の第3〜5章と付録（19〜20ページ）を参照してください。

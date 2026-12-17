@@ -27,11 +27,15 @@ https://tyc.rei-yumesaki.net/material/corpus/
 
 【クレジット表記について】
 
-Koyori-TTS Nano本体と、Koyori-TTS Nanoに付属するつくよみちゃんの話者モデルについては、クレジット表記を行っていただくかどうかは任意です。
+個人利用、研究・実験、電子工作への組み込み、展示・実演だけの場合、生成音声のクレジットは不要です。機器本体への印刷も不要です。
 
-▼記載していただける場合の例▼
+生成音声を含む動画・音声作品などを公開する場合（実演動画やSNS投稿を含む）は、概要欄・投稿本文・作品内など、視聴者が確認できる場所にソフト名・開発者名・話者名を記載してください。音声のない写真や記事は対象外です。
 
-Koyori-TTS Nano:つくよみちゃん
+本ソフト・モデルまたは生成音声を組み込んだ製品を販売する場合は、説明書・電子マニュアルなど購入者が確認できる場所に同じ情報を記載してください。ソフト・モデルを同梱する場合は、無償配布でも別途、再配布条件に従い、利用者が必ず目にする場所に利用条件と権利表示を掲載してください。有料提供時は支払い前にも掲載してください。
+
+表記例　音声合成：Koyori-TTS Nano（開発：yossy）／話者：つくよみちゃん
+
+短縮例　音声：Koyori-TTS Nano / yossy（つくよみちゃん）
 
 音声だけでなく、つくよみちゃんのキャラクターデザインや商標をご利用になりたい場合は、つくよみちゃんキャラクターライセンスに従ってクレジット表記をお願いいたします。
 
@@ -41,7 +45,7 @@ https://tyc.rei-yumesaki.net/about/terms/
 
 個人・法人問わず、商用利用に制限はありません。
 
-以上は[公式テンプレート（クレジット任意版）](https://tyc.rei-yumesaki.net/wp-content/uploads/tsukuyomi-chan_credit_template2.html)の使用素材と製品名を本ソフトに合わせたものです。商用利用にも上記の禁止事項が適用されます。試聴用 WAV は音声素材として提供していません。モデルの配布条件は [Koyori Model License 1.0](models/LICENSE.md) を参照してください。
+以上は[公式テンプレート（クレジット必須版）](https://tyc.rei-yumesaki.net/wp-content/uploads/tsukuyomi-chan_credit_template1.html)をもとに、本ソフト独自の用途別表記条件を加えています。商用利用にも上記の禁止事項が適用されます。試聴用 WAV は音声素材として提供していません。モデルの配布条件は [Koyori Model License 1.0](models/LICENSE.md) を参照してください。
 <!-- voice:end -->
 
 ATOM S3R と Atomic Echo Base を使用します。USB は UTF-8 の文字列と応答だけを運びます。読み変換、アクセント予測、音響推論、LF-DDSP と 24 kHz モノラル出力は S3R 側で行います。起動時に条件をシリアルへ出力します。/terms で再表示できます。重みの扱いは NOTICE.md と models/LICENSE.md を参照してください。
@@ -54,7 +58,7 @@ pio device list
 pio run -e serial_echo -t upload --upload-port COM3
 ~~~
 
-COM3 は例です。書き込みは本体の既存ファームウェアを置き換えます。元の tone と atoms3r 環境も残しています。起動後に本体ボタンを短押しすると「こんにちは、こよりです。」を合成します。
+COM3 は例です。書き込みは本体の既存ファームウェアを置き換えます。元の tone と atoms3r 環境も残しています。起動後に本体ボタンを短押しすると「こんにちは、オンセーゴーセーのデモです。」を合成します。
 
 ## シリアル
 
@@ -78,7 +82,7 @@ Python から送る場合はシリアルモニターを閉じて実行します�
 python -m pip install pyserial
 python tools/serial_say.py COM3 /info
 python tools/serial_say.py COM3 /terms
-python tools/serial_say.py COM3 "こんにちは、こよりです。" --preview
+python tools/serial_say.py COM3 "こんにちは、オンセーゴーセーのデモです。" --preview
 python tools/serial_say.py COM3 "ESP32は3.3Vです。"
 ~~~
 

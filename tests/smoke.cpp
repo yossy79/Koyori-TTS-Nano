@@ -19,7 +19,7 @@ int main(){
  assert(!render({invalid,1},collect));
  assert(!render(example(0),[](const int16_t*,int){return false;}));
 #ifndef KOYORI_TONE
- const size_t lengths[]={23040,43520,92800,47104,61824,59520,55552};
+ const size_t lengths[]={23040,62720,92800,47104,61824,59520,55552};
 #endif
  for(int i=0;i<exampleCount;i++){
   pcm.clear();

@@ -20,8 +20,8 @@ int main(int argc,char** argv) {
   if(argc==2) save.open(argv[1],std::ios::binary);
   const char pause[14400]={};
   assert(!voice.play(push));
-  assert(voice.prepare("こんにちは、こよりです。"));
-  assert(voice.phoneCount()==22);
+  assert(voice.prepare("こんにちは、オンセーゴーセーのデモです。"));
+  assert(voice.phoneCount()==33);
   assert(!voice.play(cancel));
   assert(voice.play(push));
   auto first=audio;
@@ -36,7 +36,7 @@ int main(int argc,char** argv) {
   assert(!voice.prepare(std::string(1025,'x')));
   assert(!voice.prepare("{あめ:3}"));
   std::vector<int16_t> previous;
-  for(auto s:{"こんにちは、こよりです。","ESP32は3.3Vです。","Hello World!","{あめが:1}ふる。","{あめが:2}ふる。"}) {
+  for(auto s:{"こんにちは、オンセーゴーセーのデモです。","ESP32は3.3Vです。","Hello World!","{あめが:1}ふる。","{あめが:2}ふる。"}) {
     audio.clear();
     assert(voice.say(s,push) && !audio.empty() && audio!=previous);
     assert(voice.error().empty());
