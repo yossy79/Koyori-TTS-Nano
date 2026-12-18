@@ -62,7 +62,7 @@ Open [docs/index.html](docs/index.html) locally after cloning the repository. Ke
 
 ## Microcontroller
 
-Run `pio run -e atoms3r` from the repository root to build the seven-preset demo for ATOM S3R and Atomic Echo Base. Use `pio run -e tone` for a synthetic tone. See [board instructions](mcu/esp32s3/README.md). The measured real-time factor was 0.4062 on the earlier ATOM S3R benchmark with the previous model, excluding text processing and playback. RP2350 support is pending.
+Run `pio run -e atoms3r` from the repository root to build the seven-preset demo for ATOM S3R and Atomic Echo Base. Use `pio run -e tone` for a synthetic tone. See [board instructions](mcu/esp32s3/README.md). On AtomS3 Lite (ESP32-S3 at 240 MHz, no PSRAM), Nano F2 without PIE optimizations generated 50.32 seconds of audio in 22.13 seconds (RTF 0.4397, 2.27× real time). We ran seven presets three times after one warm-up round. The first PCM block arrived in 58.6–181.8 ms. These timings exclude text processing and playback. RP2350 support is pending.
 
 [Core API](src/koyori.h) · [Examples](samples) · [Web build](tools/web/README.md) · [Tests](tests/README.md)
 

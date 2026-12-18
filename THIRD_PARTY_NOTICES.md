@@ -4,7 +4,7 @@ Nano F2 はフリー素材キャラクター「つくよみちゃん」（© Rei
 
 - [tiny-voca-ja dataset, gachimoto (Satoshi Fujimoto)](https://huggingface.co/datasets/gachimoto/tiny-voca-ja/tree/926ef5bfcf9cd9737d2c50d92107fa939ece5a0f) の F2 音声を選別し、音素境界と音響特徴を再計算して教師モデルを学習しました。合成音声の生成には Qwen3-TTS 1.7B VoiceDesign / Base（Apache-2.0）が使用されています。
 - データセットの編集、独自の台本と付属注釈は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[Tatoeba](https://tatoeba.org/) の文は © 各投稿者、[CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/)。[使用した文の ID・出典 URL・ユーザー名](models/nano/tatoeba.tsv) を収録しています。ユーザー名は[日本語詳細データ](https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences_detailed.tsv.bz2)（2026-12-17 取得）の掲載値で、未設定は「記載なし」としました。初回投稿者や全編集者を示すものではありません。Mozilla Common Voice の日本語台本は CC0 です。
-- 旧版の音響学習には [JSUT BASIC5000](https://sites.google.com/site/shinnosuketakamichi/publication/jsut) を使用しました。現行の音響重みの出典は [モデルカード](models/nano/MODEL_CARD.md) を参照してください。モデルと出力の扱いは [models/LICENSE.md](models/LICENSE.md) に記載しています。
+- Nano F2 の音響重みの出典は [モデルカード](models/nano/MODEL_CARD.md) を参照してください。モデルと出力の扱いは [models/LICENSE.md](models/LICENSE.md) に記載しています。
 
 ## 読みとアクセント
 
