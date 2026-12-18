@@ -12,7 +12,7 @@ h2,h3,h4{line-height:1.4}pre{white-space:pre-wrap;font-size:15px}
 <a href="index.html">← デモに戻る</a><h1>音声とモデルの利用条件</h1>
 <nav><a href="#voice">音声利用条件</a><a href="#model">モデルの配布条件</a><a href="#scope">適用範囲</a><a href="#sources">出典</a><a href="#dictionary">辞書の権利表示</a><a href="#notice">コードの帰属</a><a href="#wasm">WebAssembly</a><a href="#apache">Apache License 2.0</a></nav>
 <section id="voice"><h2>音声利用条件</h2>
-<p>Koyori はソフトウェア名で、話者はつくよみちゃんです。非公式のプロジェクトです。別の合成音声 F2 で事前学習した Large をつくよみちゃんの録音100文で話者適応し、Nano に蒸留しました。</p>
+<p>Koyori-TTS Nano は音声合成エンジンです。配布している音声モデルは「つくよみちゃんモデル」、話者はつくよみちゃんです。本プロジェクトは非公式です。</p>
 <p>本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。</p>
 <p>■つくよみちゃんコーパス（CV.夢前黎）</p>
 <p>https://tyc.rei-yumesaki.net/material/corpus/</p>
@@ -36,7 +36,7 @@ h2,h3,h4{line-height:1.4}pre{white-space:pre-wrap;font-size:15px}
 <p>以上は<a href="https://tyc.rei-yumesaki.net/wp-content/uploads/tsukuyomi-chan_credit_template1.html">公式テンプレート（クレジット必須版）</a>をもとに、本ソフト独自の用途別表記条件を加えています。商用利用にも上記の禁止事項が適用されます。試聴用 WAV は音声素材として提供していません。モデルの配布条件は <a href="#model">Koyori Model License 1.0</a> を参照してください。</p>
 </section>
 <section id="model"><h2>モデルの配布条件</h2>
-<p>識別子は `LicenseRef-Koyori-Model-1.0`。対象は Koyori-TTS Nano F2 です。<a href="#voice">音声利用条件</a>を本規約の一部とします。</p>
+<p>識別子は `LicenseRef-Koyori-Model-1.0`。対象は 「Koyori-TTS Nano つくよみちゃんモデル」 です。<a href="#voice">音声利用条件</a>を本規約の一部とします。</p>
 <h3>1. 対象と許諾</h3>
 <p>権利者が許諾できる範囲で、個人・法人を問わず、以下の条件に従い本モデルを無償で使用、複製、改変、組み込み、配布、販売できます。商用利用を含みます。</p>
 <p>対象は models/nano の音響重み・制御用テーブル・例文特徴、models/frontend の推定データ・補正表、およびそれらを含む JavaScript、WASM、ファームウェア等のモデル部分です。形式変換、量子化、追加学習や蒸留による派生版にも、由来する部分の条件が引き継がれます。第三者の権利は各権利者に帰属します。本規約は元録音、学習資料、キャラクター、商標の利用権を付与しません。自作ソースと技術解説は<a href="#scope">別の条件</a>です。</p>
@@ -76,10 +76,10 @@ Apache-2.0 covers original source code and code examples listed above. Original 
 </pre>
 </section>
 <section id="sources"><h2>出典</h2>
-<p>Nano F2 はフリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）のプロジェクトが無料公開している<a href="https://tyc.rei-yumesaki.net/material/corpus/">つくよみちゃんコーパス Vol.1</a>（CV. 夢前黎）を使用した非公式の研究成果です。録音データは含みません。利用規約の音声合成ソフトに関する第③項も参照してください。</p>
-<p>- <a href="https://huggingface.co/datasets/gachimoto/tiny-voca-ja/tree/926ef5bfcf9cd9737d2c50d92107fa939ece5a0f">tiny-voca-ja dataset, gachimoto (Satoshi Fujimoto)</a> の F2 音声を選別し、音素境界と音響特徴を再計算して教師モデルを学習しました。合成音声の生成には Qwen3-TTS 1.7B VoiceDesign / Base（Apache-2.0）が使用されています。</p>
+<p>つくよみちゃんモデルはフリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）のプロジェクトが無料公開している<a href="https://tyc.rei-yumesaki.net/material/corpus/">つくよみちゃんコーパス Vol.1</a>（CV. 夢前黎）を使用した非公式の研究成果です。録音データは含みません。利用規約の音声合成ソフトに関する第③項も参照してください。</p>
+<p>- <a href="https://huggingface.co/datasets/gachimoto/tiny-voca-ja/tree/926ef5bfcf9cd9737d2c50d92107fa939ece5a0f">tiny-voca-ja dataset, gachimoto (Satoshi Fujimoto)</a> の合成音声を選別し、音素境界と音響特徴を再計算して教師モデルを学習しました。合成音声の生成には Qwen3-TTS 1.7B VoiceDesign / Base（Apache-2.0）が使用されています。</p>
 <p>- データセットの編集、独自の台本と付属注釈は <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>。<a href="https://tatoeba.org/">Tatoeba</a> の文は © 各投稿者、<a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a>。<a href="tatoeba.tsv">使用した文の ID・出典 URL・ユーザー名</a> を収録しています。ユーザー名は<a href="https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences_detailed.tsv.bz2">日本語詳細データ</a>（2026-12-17 取得）の掲載値で、未設定は「記載なし」としました。初回投稿者や全編集者を示すものではありません。Mozilla Common Voice の日本語台本は CC0 です。</p>
-<p>- Nano F2 の音響重みの出典は モデルカード を参照してください。モデルと出力の扱いは <a href="#model">models/LICENSE.md</a> に記載しています。</p>
+<p>- つくよみちゃんモデルの音響重みの出典は モデルカード を参照してください。モデルと出力の扱いは <a href="#model">models/LICENSE.md</a> に記載しています。</p>
 <h3>読みとアクセント</h3>
 <p>読み推定器の学習資料は <a href="https://huggingface.co/datasets/bennexx/WJTSentDiL#licenses">bennexx/WJTSentDiL</a> 由来の Wikipedia 60万文と Tatoeba 20万文、追加の日本語 Wikipedia 20万文。Open JTalk の出力を教師にし、英字補正表は頻出6,000件から1,312件を採用しました。アクセント推定は同じ母集団から選んだ学習6万文で pyopenjtalk-plus の出力を使用しました。WJTSentDiL の表示は CC BY-SA 4.0 で、データカードは各原資料の条件も参照しています。音響モデル用の tatoeba.tsv は、この100万文の帰属一覧を兼ねません。追加資料は<a href="https://huggingface.co/datasets/wikimedia/wikipedia/tree/b04c8d1ceb2f5cd4588862100d08de323dccfbaa/20231101.ja">日本語Wikipedia 20231101</a> の各記事執筆者によるものです（CC BY-SA 3.0 / GFDL）。読みの教師には <a href="https://github.com/tsukumijima/pyopenjtalk-plus">pyopenjtalk-plus</a> を使用しました。補正表はブラウザ1,312組、C++ 1,311組です。システム辞書本体や学習用の原文一覧は含みません。使用した辞書の<a href="#dictionary">権利表示</a>を添付します。</p>
 <p>配布版の英字補正表のキーは ASCII で最長14文字です。漢字の読みは文字単位の語彙と推定器で処理します。学習資料に対する権利は各権利者に帰属します。原資料を再利用する場合は <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>・<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a> など該当する条件を確認してください。</p>

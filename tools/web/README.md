@@ -1,6 +1,6 @@
 # ブラウザ版の構成
 
-docs/assets/nano.js は読み推定器と Nano F2・アクセント推定器・LF-DDSP テーブルを含みます。配布時は docs 全体を使い、入力前の条件表示と licenses.html を維持してください。リポジトリ直下で python tools/sync_notice.py を実行すると NOTICE.md から各表示を更新できます。
+docs/assets/nano.js は読み推定器と つくよみちゃんモデル・アクセント推定器・LF-DDSP テーブルを含みます。配布時は docs 全体を使い、入力前の条件表示と licenses.html を維持してください。リポジトリ直下で python tools/sync_notice.py を実行すると NOTICE.md から各表示を更新できます。
 
 docs/app.js がローカルファイルでも起動できるようにBlob Workerを作る。docs/engine.js で漢字を含む区間をかなに変換し、reading.cpp が音素とアクセント特徴を作る。例文はこの変換を省き、実機入力を使う。web.cpp は実機と共通の src/koyori.cpp を組み込み、24 kHz PCMを返す。実機固有のI2S・表示・SIMDは使用しない。モデル推論と合成をブラウザ内で実行する。漢字の読み・アクセントの精度は保証しない。
 

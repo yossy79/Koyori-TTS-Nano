@@ -1,6 +1,6 @@
 # Nano の PC ベンチマーク（予備測定）
 
-Nano F2 / Fw_2500（4a03b92）を2026年12月18日に測定しました。Windows、AMD Ryzen 7 8840U、MinGW GCC 15.1.0、C++17、-O3、単一スレッドで測定しました。
+Koyori-TTS Nano つくよみちゃんモデル（4a03b92）を2026年12月18日に測定しました。Windows、AMD Ryzen 7 8840U、MinGW GCC 15.1.0、C++17、-O3、単一スレッドで測定しました。
 
 | 項目 | 結果 |
 | --- | ---: |

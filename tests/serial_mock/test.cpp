@@ -10,7 +10,7 @@ int main(){
  assert(Serial.tx.find("夢前黎")!=std::string::npos);
  test("/terms","OK terms",0);
  assert(Serial.tx.find("二次利用")!=std::string::npos);
- test("/info","OK Nano",0);
+ test("/info","OK Nano model=Tsukuyomi-chan",0);
  test("p こんにちは、オンセーゴーセーのデモです。","OK phones=33",0);
  test("今日は","ERR",0);
  test(std::string(1200,'a'),"ERR line too long",0);

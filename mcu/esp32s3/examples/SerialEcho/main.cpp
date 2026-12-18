@@ -23,7 +23,7 @@ static void request(const std::string& line) {
     return;
   }
   if (line == "/info") {
-    Serial.printf("OK Nano F2-Fw_2500 speaker=%d rate=24000 limit=64 heap=%u psram=%u\n",
+    Serial.printf("OK Nano model=Tsukuyomi-chan speaker=%d rate=24000 limit=64 heap=%u psram=%u\n",
                   ready, ESP.getFreeHeap(), ESP.getFreePsram());
     return;
   }

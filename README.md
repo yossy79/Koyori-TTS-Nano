@@ -1,13 +1,15 @@
 # Koyori-TTS Nano
 
-手のひらサイズのマイコンで、日本語の声を作る音声合成エンジンです。現在の音響モデルは [Nano F2](models/nano/MODEL_CARD.md) です。[測定条件を見る](#合成速度)
+手のひらサイズのマイコンで動く、軽量な日本語音声合成エンジンです。
+
+現在、**[つくよみちゃんモデル](models/nano/MODEL_CARD.md)** を配布しています。[測定条件を見る](#合成速度)
 
 [公式サイト](https://koyori.yosbase.dev/) · [English](README.en.md) · [ブラウザで試す](#ブラウザで試す) · [実機で試す](#atom-s3r-で試す) · [声ができる仕組み](#声ができる仕組み)
 
 <!-- voice:start -->
 ## Koyori-TTS Nano の音声利用条件
 
-Koyori はソフトウェア名で、話者はつくよみちゃんです。非公式のプロジェクトです。別の合成音声 F2 で事前学習した Large をつくよみちゃんの録音100文で話者適応し、Nano に蒸留しました。
+Koyori-TTS Nano は音声合成エンジンです。配布している音声モデルは「つくよみちゃんモデル」、話者はつくよみちゃんです。本プロジェクトは非公式です。
 
 本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。
 
@@ -59,7 +61,7 @@ https://tyc.rei-yumesaki.net/about/terms/
 | 文書 | 内容 |
 | --- | --- |
 | [Koyori-TTS 基礎研究報告（PDF・20ページ）](reports/Koyori-TTS_Foundations_ja_v0.6.pdf) | 音響軌道と LF-DDSP の仕組み、初期実験、Large の学習と検証 |
-| [Nano 技術報告書（PDF・27ページ）](reports/Koyori-TTS-Nano_Technical_Report_ja_v0.6.pdf) | F2 の蒸留経路、組み込み実装、116文の音素認識評価 |
+| [Nano 技術報告書（PDF・27ページ）](reports/Koyori-TTS-Nano_Technical_Report_ja_v0.6.pdf) | つくよみちゃんモデルの蒸留経路、組み込み実装、116文の音素認識評価 |
 
 [各報告書の読み方と研究資料](reports/README.md)
 
@@ -75,16 +77,18 @@ https://tyc.rei-yumesaki.net/about/terms/
 
 | やりたいこと | 使うもの | 読み上げられる文 |
 | --- | --- | --- |
-| 自分の文章を音声にして保存する | ブラウザ | 自由入力・例文7つ |
+| 自分の文章を読み上げて試聴する | ブラウザ | 自由入力・例文7つ |
 | マイコンで合成してスピーカーから鳴らす | ATOM S3R ＋ Atomic Echo Base | 例文7つ |
 
-どちらも同じ音響モデル（Nano F2 / Fw_2500）と発声器を使います。ブラウザでは例文も自由入力と同じように再生のたびに読みとアクセントを推定するため、実機の固定例文とは抑揚が異なる場合があります。
+どちらも同じつくよみちゃんモデルと発声器を使います。ブラウザでは例文も自由入力と同じように再生のたびに読みとアクセントを推定するため、実機の固定例文とは抑揚が異なる場合があります。
 
 ### ブラウザで試す
 
 1. リポジトリをダウンロードします。ZIP で取得した場合は、フォルダごと展開します。
 2. 手元の [`docs/index.html`](docs/index.html) をブラウザで開きます。`docs/assets` も必要です。GitHub のファイル表示画面では実行できません。
 3. 例文を選ぶか、好きな文章を入力して **「合成して再生」** を押します。Ctrl + Enter（Mac では ⌘ + Enter）でも再生できます。
+
+ブラウザデモは試聴用です。合成した音声をファイルに保存する機能はありません。
 
 自由入力では、端末内で漢字の読みとアクセントを推定します。入力内容は外部に送信されません。
 
@@ -115,7 +119,7 @@ pio run -e atoms3r
 
 ## 合成速度
 
-**Nano F2 は AtomS3 Lite で実時間の約2.27倍速**で合成できました。ESP32-S3（240 MHz、PSRAM なし）で、PIE 最適化を使わずに内蔵7例文を1周した後、3周分を測定しました。
+**つくよみちゃんモデルは AtomS3 Lite で実時間の約2.27倍速**で合成できました。ESP32-S3（240 MHz、PSRAM なし）で、PIE 最適化を使わずに内蔵7例文を1周した後、3周分を測定しました。
 
 | 指標 | 測定値 |
 | --- | ---: |
@@ -189,6 +193,6 @@ bool greet() {
 
 自作コードは [Apache-2.0](LICENSE)、技術解説は [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。**モデル・音声・モデル内蔵デモには別の条件が適用されます。** [ライセンスの適用範囲](LICENSING.md)をご確認ください。
 
-Nano F2 の音響モデルには [tiny-voca-ja dataset, gachimoto](https://huggingface.co/datasets/gachimoto/tiny-voca-ja) の合成音声と「つくよみちゃんコーパス Vol.1」（CV. 夢前黎、© 夢前黎）を使用しました。Koyori-TTS Nano は非公式のプロジェクトです。[台本・音声の出典](THIRD_PARTY_NOTICES.md)
+つくよみちゃんモデルの学習には [tiny-voca-ja dataset, gachimoto](https://huggingface.co/datasets/gachimoto/tiny-voca-ja) の合成音声と「つくよみちゃんコーパス Vol.1」（CV. 夢前黎、© 夢前黎）を使用しました。Koyori-TTS Nano は非公式のプロジェクトです。[台本・音声の出典](THIRD_PARTY_NOTICES.md)
 
 [Benchmarks](benchmarks/README.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Changelog](CHANGELOG.md)

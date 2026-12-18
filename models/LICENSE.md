@@ -1,6 +1,6 @@
 # Koyori Model License 1.0
 
-識別子は `LicenseRef-Koyori-Model-1.0`。対象は Koyori-TTS Nano F2 です。[音声利用条件](../NOTICE.md)を本規約の一部とします。
+識別子は `LicenseRef-Koyori-Model-1.0`。対象は 「Koyori-TTS Nano つくよみちゃんモデル」 です。[音声利用条件](../NOTICE.md)を本規約の一部とします。
 
 ## 1. 対象と許諾
 

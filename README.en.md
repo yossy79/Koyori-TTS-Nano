@@ -1,9 +1,11 @@
 # Koyori-TTS Nano
 
+A lightweight Japanese speech synthesis engine for microcontrollers. This release includes the [Tsukuyomi-chan voice model](models/nano/MODEL_CARD.md).
+
 <!-- voice:start -->
 ## Koyori-TTS Nano の音声利用条件
 
-Koyori はソフトウェア名で、話者はつくよみちゃんです。非公式のプロジェクトです。別の合成音声 F2 で事前学習した Large をつくよみちゃんの録音100文で話者適応し、Nano に蒸留しました。
+Koyori-TTS Nano は音声合成エンジンです。配布している音声モデルは「つくよみちゃんモデル」、話者はつくよみちゃんです。本プロジェクトは非公式です。
 
 本ソフトウェアの音声合成には、フリー素材キャラクター「つくよみちゃん」（© Rei Yumesaki）が無料公開している音声データを使用しています。
 
@@ -52,17 +54,17 @@ Original code uses [Apache-2.0](LICENSE). Technical guides use [CC BY 4.0](https
 
 [Technical reports in Japanese (PDF)](reports/README.md) · [Project website](https://koyori.yosbase.dev/) · [日本語](README.md)
 
-[Nano F2](models/nano/MODEL_CARD.md) runs at 24 kHz. Large is the teacher. Only Nano and LF-DDSP are used for acoustic synthesis. The voice is Tsukuyomi-chan (CV Rei Yumesaki). Koyori is the software name.
+The Tsukuyomi-chan model runs at 24 kHz. Large is the teacher. Only Nano and LF-DDSP are used for acoustic synthesis. The voice is Tsukuyomi-chan (CV Rei Yumesaki). Koyori is the software name.
 
 The [Koyori Model License 1.0](models/LICENSE.md) permits commercial use, modification and redistribution subject to the upstream terms. Preserve the notices, require recipients to pass on the corpus terms, and prominently display the credit and voice rules to users, including before payment. Credit Koyori-TTS Nano, developer yossy and voice Tsukuyomi-chan when publishing works containing generated audio or selling products incorporating the software, model or audio. Use descriptions or manuals. Private use and in-person demonstrations need no output credit. No device marking is required. Redistribution rules still apply. Do not use outputs to criticize or attack people, advocate for or against political, religious or ideological positions, publish sensitive material without audience restrictions, or give others reusable voice material, including by supplying another synthesizer trained on outputs. Follow the software terms. Samples are for listening only. The Japanese terms below govern.
 
 ## Browser demo
 
-Open [docs/index.html](docs/index.html) locally after cloning the repository. Keep the entire docs directory together. Choose a preset or enter a short Japanese sentence. The browser estimates readings for kanji. You can edit the reading in kana. Synthesis runs locally in WebAssembly and plays audio directly via Web Audio. The input limit is 64 characters and 64 phonemes.
+Open [docs/index.html](docs/index.html) locally after cloning the repository. Keep the entire docs directory together. Choose a preset or enter a short Japanese sentence. The browser estimates readings for kanji. You can edit the reading in kana. Synthesis runs locally in WebAssembly and plays audio directly via Web Audio. The demo does not offer an audio download. The input limit is 64 characters and 64 phonemes.
 
 ## Microcontroller
 
-Run `pio run -e atoms3r` from the repository root to build the seven-preset demo for ATOM S3R and Atomic Echo Base. Use `pio run -e tone` for a synthetic tone. See [board instructions](mcu/esp32s3/README.md). On AtomS3 Lite (ESP32-S3 at 240 MHz, no PSRAM), Nano F2 without PIE optimizations generated 50.32 seconds of audio in 22.13 seconds (RTF 0.4397, 2.27× real time). We ran seven presets three times after one warm-up round. The first PCM block arrived in 58.6–181.8 ms. These timings exclude text processing and playback. RP2350 support is pending.
+Run `pio run -e atoms3r` from the repository root to build the seven-preset demo for ATOM S3R and Atomic Echo Base. Use `pio run -e tone` for a synthetic tone. See [board instructions](mcu/esp32s3/README.md). On AtomS3 Lite (ESP32-S3 at 240 MHz, no PSRAM), Nano with the Tsukuyomi-chan model and no PIE optimizations generated 50.32 seconds of audio in 22.13 seconds (RTF 0.4397, 2.27× real time). We ran seven presets three times after one warm-up round. The first PCM block arrived in 58.6–181.8 ms. These timings exclude text processing and playback. RP2350 support is pending.
 
 [Core API](src/koyori.h) · [Examples](samples) · [Web build](tools/web/README.md) · [Tests](tests/README.md)
 
