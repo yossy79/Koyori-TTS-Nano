@@ -5,7 +5,7 @@ namespace koyori {
 bool Voice::prepare(const std::string& text) {
   if (playing_) return false;
   count_ = 0;
-  const int n = reading::convert(text, features_, kana_, phones_, error_, &accent_);
+  const int n = reading::convertRaw(text, features_, kana_, phones_, error_, &accent_);
   if (!n) return false;
   if (n > maxPhones) {
     error_ = "over 64 phones; split the sentence";
@@ -23,7 +23,7 @@ bool Voice::play(Sink sink) {
   }
   error_.clear();
   playing_ = true;
-  const bool ok = render({features_, count_}, sink);
+  const bool ok = renderRaw({features_, count_}, sink);
   playing_ = false;
   if (!ok) error_ = "render or PCM sink failed";
   return ok;

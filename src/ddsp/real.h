@@ -26,7 +26,7 @@ static void forwardWind(const float*wind){
 }
 static void backward(){
  unsigned t=micros();
- if(!packed)inverse();
+ if(!packed){inverse();for(int k=0;k<512;k++)fft[k]=fft[2*k];}
  else{
   // Conjugate twice the packed spectrum for an unnormalised 512-point inverse.
   float a=fft[0],b=fft[512];fft[0]=a+b;fft[1]=b-a;

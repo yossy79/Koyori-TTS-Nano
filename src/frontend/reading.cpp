@@ -7,6 +7,7 @@ namespace micro { constexpr int limit=112; }
 #include <cstdio>
 #include <cctype>
 #include <memory>
+#include <string_view>
 #include <new>
 
 namespace reading {
@@ -114,6 +115,7 @@ bool normalize(const Text& s,string& r,string& err,bool* literal){
     whole+=s.substr(i+1,3);i+=4;
    }
    r+=number(whole);
+   if(s[i]==U'年'){r+="ネン";++i;continue;}
    if(s[i]=='.'&&digit(s[i+1])){
     r+="テン";++i;
     while(digit(s[i]))r+=digits[s[i++]-'0'];
@@ -234,7 +236,21 @@ bool parseMarks(const Text& s,string& kana,string& err,bool* literal,Marks& mark
 }
 } // namespace
 
-int convert(const string& text,float* out,string& kana,string& seq,string& err,string* accent){
+// Koyori-G2P Clean03 joint nucleus and phrase decoder, with Nano logits.
+// Each candidate phrase has exactly one nucleus. Decode within pauses.
+static void decodeGroups(float z[][4],int start,int end,bool* cut){
+ int begin[cap],left=start,pending=start;
+ float empty=0,full=-1e12f;
+ for(int i=start;i<end;i++){
+  float score=empty+1.5f*z[i][0];
+  if(score>full){full=score;left=pending;}
+  begin[i]=left;
+  float closed=full+z[i][1]+1.5f;
+  if(closed>empty){empty=closed;pending=i+1;}
+ }
+ for(int j=end;j>start;j=begin[j-1])cut[j-1]=true;
+}
+static int convertImpl(bool raw,const string& text,float* out,string& kana,string& seq,string& err,string* accent){
  if(accent)accent->clear();
  kana.clear();seq.clear();err.clear();
  auto fail=[&](const string& reason){err=reason;return 0;};
@@ -279,6 +295,7 @@ int convert(const string& text,float* out,string& kana,string& seq,string& err,s
   forced[n]=marks.nucleus[offset];
   cut[n]=marks.boundary[i];
   canFix[n]=offset<cap*2&&literal[offset];
+  if(raw&&offset&&s[offset]==U'ハ'&&(s.compare(offset-1,4,U"オハヨウ")==0||s.compare(offset-1,4,U"オハヨー")==0))canFix[n]=false;
   ids[n++]=id;
  }
  if(n&&ids[n-1]==1)--n;
@@ -314,8 +331,11 @@ int convert(const string& text,float* out,string& kana,string& seq,string& err,s
    for(int i=start;i<end;i++)phrase+=moras[ids[i]].key;
    if(phrase==U"コンニチワ")std::fill(forced+start,forced+end,-2);
   }
+  bool joint=raw&&std::none_of(forced+start,forced+end,[](int k){return k!=0;})
+             &&std::none_of(cut+start,cut+end,[](bool k){return k;});
+  if(joint)decodeGroups(z,start,end,cut);
   int ends[cap],groups=0;
-  for(int i=start;i<end;i++)if(cut[i]||(!forced[i]&&z[i][1]>0)||i+1==end)ends[groups++]=i+1;
+  for(int i=start;i<end;i++)if(cut[i]||(!joint&&!forced[i]&&z[i][1]>0)||i+1==end)ends[groups++]=i+1;
   char prev=0;
   for(int g=0;g<groups;g++){
    int left=g?ends[g-1]:start,right=ends[g],peak=left;
@@ -323,6 +343,17 @@ int convert(const string& text,float* out,string& kana,string& seq,string& err,s
    if(forced[left]>right-left)return fail("accent exceeds "+std::to_string(right-left)+" moras");
    if(forced[left]>0)peak=left+forced[left]-1;
    if(forced[left]==-2)peak=right-1;
+   // Flat name including its particle/copula. Never match inside another
+   // accent phrase or override a manually tagged span.
+   if(raw&&!forced[left]&&right-left>=3&&right-left<=7&&std::u32string_view(moras[ids[left]].key)==U"コ"){
+    Text phrase;
+    for(int i=left;i<right;i++)phrase+=moras[ids[i]].key;
+    std::u32string_view name(phrase);
+    if(name.substr(0,3)==U"コヨリ")for(auto suffix:{U"",U"デス",U"デスカ",U"デスネ",U"デスヨ",U"デシタ",
+                     U"ハ",U"ワ",U"ガ",U"ノ",U"ヲ",U"ニ",U"ト",U"モ",U"デ",U"ヘ"}){
+     if(name.substr(3)==suffix){peak=right-1;break;}
+    }
+   }
    if(accent&&g)*accent+="|";
    for(int i=left;i<right;i++){
     if(accent){
@@ -342,7 +373,7 @@ int convert(const string& text,float* out,string& kana,string& seq,string& err,s
      if((key==U"ウ"&&prev=='o')||(key==U"イ"&&prev=='e'))v=prev;
     }
     prev=v;
-    if(z[i][3]>0&&(v=='i'||v=='u'))v=char(std::toupper(v));
+    if(!raw&&z[i][3]>0&&(v=='i'||v=='u'))v=char(std::toupper(v));
     char vowel[]={v,0};
     for(const char* p:{a.c,static_cast<const char*>(vowel)})if(*p){
      float* r=emit(p);
@@ -362,8 +393,14 @@ int convert(const string& text,float* out,string& kana,string& seq,string& err,s
   float* a=out+i*18;
   a[1]=i;a[2]=m-i;a[3]=float(i)/m;a[4]=i-l;a[5]=r-i;
   a[6]=float(i-l)/(r-l);a[7]=l>0;a[8]=r<m-1;a[9]=question;
-  for(int k=1;k<18;k++)a[k]=std::clamp((a[k]-meanX[k-1])/stdX[k-1],-4.f,4.f);
+  if(!raw)for(int k=1;k<18;k++)a[k]=std::clamp((a[k]-meanX[k-1])/stdX[k-1],-4.f,4.f);
  }
  return m;
+}
+int convertRaw(const string& t,float* x,string& k,string& p,string& e,string* a){
+ return convertImpl(true,t,x,k,p,e,a);
+}
+int convert(const string& t,float* x,string& k,string& p,string& e,string* a){
+ return convertImpl(false,t,x,k,p,e,a);
 }
 }

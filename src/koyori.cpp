@@ -1,5 +1,5 @@
 #include "koyori.h"
-#include "utils/gain.h"
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -11,61 +11,105 @@ static unsigned micros(){ return 0; }
 template<class T> T constrain(T x,T lo,T hi){return std::max(lo,std::min(x,hi));}
 
 #endif
-struct Layer{const float *dw,*db;const int8_t* fc;const float *scale,*bias,*nw,*nb;};
+
+namespace {
+using std::max;
+using std::min;
 using Example=koyori::Input;
-#ifdef KOYORI_TONE
-#include "acoustic/tone.h"
-#else
-#include "../models/nano/model.inc"
-#include "../models/nano/lf.inc"
-static_assert(sizeof(examples)/sizeof(Example)==7,"Expected seven demo inputs");
-#endif
-constexpr float pi=3.141592653589793f;
-struct Mem{float audio[640];} storage,*mem=&storage;
+#include "a34.h"
+#include "examples.inc"
+#include "stats.inc"
+constexpr float pi=3.141592653589793f,tau=2*pi;
 alignas(16) static float fft[1024];
-static float mel[257],window[256],h[2][64][96],points[5][271],ctrl[270];
-static int band[257],lens[64],ph,startFrame;
-static unsigned ptime;
-#include "acoustic/inference.h"
-static koyori::Sink callback;
-static bool send(const float* x,int n){
- int16_t block[256];
- if(n>256)return false;
- for(int j=0;j<n;j++){
-  if(!std::isfinite(x[j]))return false;
-  block[j]=sample96(x[j]);
+#include "ddsp/fft.h"
+static float win[256],wind[512],mix[257],g[257],w[257],acc[768],row[270];
+static int ix[257];
+static bool synth(int frames,koyori::Sink sink){
+ memset(acc,0,sizeof(acc));
+ double phase=.5;
+ uint32_t rng=2081;
+ auto noise=[&](){rng=1664525u*rng+1013904223u;return (int32_t)rng*(1.f/2147483648.f);};
+ for(int i=0;i<512;i++)wind[i]=noise();
+ for(int j=0;j<frames+2;j++){
+  if(j<frames){
+   a34::control(j,frames,row);
+   float hz=row[0];
+   for(int k=0;k<=256;k++){
+    int m=ix[k]+1;
+    float a=row[m]+(row[m+1]-row[m])*w[k];
+    mix[k]=a*row[13+k]/(512*sqrtf(hz));
+    g[k]=(1-a)*row[13+k]/(512*sqrtf(24000.f));
+   }
+   double old=phase;
+   phase+=double(hz)*128/24000;
+   for(int cycle=int(old)+1;cycle<=int(phase);cycle++){
+    double pos=(cycle-old)*24000/hz;
+    int shift=int(nearbyint(pos));
+    float theta=tau*(shift-pos)/512,c=cosf(theta),s=sinf(theta),r=1,b=0;
+    for(int k=0;k<=256;k++){
+     fft[2*k]=mix[k]*r;fft[2*k+1]=mix[k]*b;
+     float t=r*c-b*s;b=b*c+r*s;r=t;
+    }
+    backward();
+    for(int k=0;k<512;k++)acc[shift+k]+=fft[(k+256)&511];
+   }
+   forwardWind(wind);
+   for(int k=0;k<=256;k++){fft[2*k]*=g[k];fft[2*k+1]*=g[k];}
+   backward();
+   for(int k=0;k<256;k++)acc[128+k]+=win[k]*fft[128+k];
+   memmove(wind,wind+128,384*4);
+   for(int k=384;k<512;k++)wind[k]=noise();
+  }
+  if(j>=2){
+   int16_t pcm[128];
+   for(int k=0;k<128;k++){
+    if(!std::isfinite(acc[k]))return false;
+    pcm[k]=int16_t(lrintf(constrain(acc[k]*45000.f,-32767.f,32767.f)));
+   }
+   if(!sink(pcm,128))return false;
+  }
+  memmove(acc,acc+128,640*4);memset(acc+640,0,512);
  }
- return callback(block,n);
-}
-#include "ddsp/dsp.h"
-static void initAudio(){
-#ifdef KOYORI_TONE
- initTone();
-#endif
- initReal();
- for(int j=0;j<=256;j++){
-  float m=11*log1pf(j*(24000.f/512/700))/log1pf(12000.f/700);
-  band[j]=std::min(10,int(m));mel[j]=m-band[j];
-  if(j<256)window[j]=.5f-.5f*cosf(pi*j/128);
- }
+ return true;
 }
 
-koyori::Input koyori::example(int i){
- return i>=0&&i<exampleCount ? examples[i] : Input{nullptr,0};
 }
-bool koyori::render(Input e,Sink sink,bool realFFT){
- static bool initialized=false;
- if(!sink || callback || !e.x || e.n<1 || e.n>maxPhones)return false;
- if(!initialized){
+koyori::Input koyori::example(int i){
+ return i>=0&&i<exampleCount?examples[i]:Input{nullptr,0};
+}
+namespace koyori {
+static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw){
+ static bool busy=false,ready=false;
+ if(!sink||busy||!e.x||e.n<1||e.n>maxPhones)return false;
+ if(!ready){
 #ifdef KOYORI_ESP_DSP
   if(dsps_fft2r_init_fc32(nullptr,512)!=0)return false;
 #endif
-  initAudio();initialized=true;
+  initReal();
+  for(int k=0;k<257;k++){ix[k]=a34::bandIndex[k];w[k]=a34::bandWeight[k];}
+  for(int k=0;k<256;k++)win[k]=.5f-.5f*cosf(k*tau/256);
+  ready=true;
  }
- packed=realFFT;ph=startFrame=0;
- callback=sink;
- int len=encode(e);
- bool ok=len>0 && synth(len,e.x);
- callback=nullptr;
+ for(int i=0;i<e.n;i++){
+  const float* r=e.x+i*18;
+  if(!(r[0]>=0&&r[0]<37&&r[0]==floorf(r[0])))return false;
+  // A34 training uses i/u for both voiced and devoiced vowels.
+  // Keep the public frontend IDs intact, including syllabic N (1).
+  a34::input[i][0]=r[0]==0 ? 15 : (r[0]==2 ? 33 : r[0]);
+  for(int j=1;j<18;j++){
+   if(!std::isfinite(r[j]))return false;
+   a34::input[i][j]=raw ? r[j] : r[j]*stdX[j-1]+meanX[j-1];
+  }
+ }
+ packed=realFFT;
+ busy=true;
+ const int n=a34::encode(e.n);
+ bool ok=n>0&&synth(n,sink);
+ busy=false;
  return ok;
+}
+
+
+bool render(Input e,Sink s,bool fft){return renderImpl(e,s,fft,false);}
+bool renderRaw(Input e,Sink s,bool fft){return renderImpl(e,s,fft,true);}
 }
