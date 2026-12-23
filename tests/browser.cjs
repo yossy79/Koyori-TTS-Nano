@@ -46,6 +46,7 @@ for(let x of [0,1,2,3,4,5,6,'今日はいい天気ですね。','こんにちは
  if(x==='25℃' && !accent.replace(/[↓|]/g,'').endsWith('ド'))throw Error('Celsius');
  if(x==='{あめが:1}ふる。'&&!accent.includes('ア↓メガ'))throw Error('accent 1');
  if(x==='{あめが:2}ふる。'&&!accent.includes('アメ↓ガ'))throw Error('accent 2');
+ if(x===2 && !accent.includes('|マイコンデ↓|'))throw Error('flat microcontroller accent');
  if(x===0 && !accent.includes('コンニチワ↓、コヨリデス↓'))throw Error('Koyori accent');
  if(!accent.includes('↓') || (x===1 && !accent.includes('コンニチワ↓')))throw Error('accent');
  if(x===6)await p.setViewportSize({width:1280,height:850});

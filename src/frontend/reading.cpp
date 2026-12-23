@@ -343,15 +343,21 @@ static int convertImpl(bool raw,const string& text,float* out,string& kana,strin
    if(forced[left]>right-left)return fail("accent exceeds "+std::to_string(right-left)+" moras");
    if(forced[left]>0)peak=left+forced[left]-1;
    if(forced[left]==-2)peak=right-1;
-   // Flat name including its particle/copula. Never match inside another
-   // accent phrase or override a manually tagged span.
-   if(raw&&!forced[left]&&right-left>=3&&right-left<=7&&std::u32string_view(moras[ids[left]].key)==U"コ"){
-    Text phrase;
-    for(int i=left;i<right;i++)phrase+=moras[ids[i]].key;
-    std::u32string_view name(phrase);
-    if(name.substr(0,3)==U"コヨリ")for(auto suffix:{U"",U"デス",U"デスカ",U"デスネ",U"デスヨ",U"デシタ",
-                     U"ハ",U"ワ",U"ガ",U"ノ",U"ヲ",U"ニ",U"ト",U"モ",U"デ",U"ヘ"}){
-     if(name.substr(3)==suffix){peak=right-1;break;}
+   // Apply flat contours only to complete untagged phrases including particles.
+   if(raw&&!forced[left]&&right-left>=3&&right-left<=8){
+    std::u32string_view first(moras[ids[left]].key);
+    if(first==U"コ"||first==U"マ"){
+     Text phrase;
+     for(int i=left;i<right;i++)phrase+=moras[ids[i]].key;
+     std::u32string_view word(phrase);
+     const std::u32string_view stem=first==U"コ"?U"コヨリ":U"マイコン";
+     if(word.substr(0,stem.size())==stem){
+      auto tail=word.substr(stem.size());
+      for(auto suffix:{U"",U"デス",U"デスカ",U"デスネ",U"デスヨ",U"デシタ",
+                       U"ハ",U"ワ",U"ガ",U"ノ",U"ヲ",U"ニ",U"ト",U"モ",U"デ",U"ヘ"}){
+       if(tail==suffix){peak=right-1;break;}
+      }
+     }
     }
    }
    if(accent&&g)*accent+="|";
