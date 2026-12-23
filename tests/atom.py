@@ -1,29 +1,48 @@
-import serial,time
-with serial.Serial("COM3",115200,timeout=.35) as s:
- for _ in range(20):
-  s.write(b"?\n")
-  line=s.readline()
-  if line.startswith(b"READY 1 1"):break
- else:raise RuntimeError(line)
- print(line.decode(),flush=True)
- sid=0
- s.reset_input_buffer()
- for text in ["コヨリです。","おはようございます。","これは、ほんです。","おげんきですか？","ESP32は3.3Vです。","こんにちは、オンセーゴーセーのデモです。","{あめが:1}ふる。","{あめが:2}ふる。"]:
-  print(text,flush=True)
-  s.write((text+"\n").encode())
-  end=time.time()+10
-  while time.time()<end:
-   line=s.readline().decode(errors='replace').strip()
-   if line: print(line,flush=True)
-   if line.startswith("RESULT "):n=int(line.split()[1])
-   if line=='DONE 1':break
-   if line.startswith(('ERR','DONE 0')):raise RuntimeError(line)
-  else:raise TimeoutError()
-  s.timeout=4
-  s.write(b"PCM\n")
-  pcm=s.read(n*2)
-  if len(pcm)!=n*2: raise IOError("incomplete PCM transfer")
-  open("atom"+str(sid)+".pcm","wb").write(pcm)
-  sid+=1
-  s.timeout=.35
-  time.sleep(.25)
+"""Run with an Atom S3R + Echo Base flashed with example 04. Plays audio."""
+import sys
+import time
+import serial
+
+with serial.Serial(sys.argv[1], 115200, timeout=.25) as port:
+    def send(s):
+        port.write((s+'\n').encode('utf8'))
+
+    def expect(prefix, timeout=6):
+        deadline=time.monotonic()+timeout
+        while time.monotonic()<deadline:
+            s=port.readline().decode('utf8','replace').strip()
+            if not s:
+                continue
+            print(s,flush=True)
+            if s.startswith(prefix):
+                return s
+            if s.startswith(('ERR','Guru','abort','panic')):
+                raise RuntimeError(s)
+        raise TimeoutError(prefix)
+
+    time.sleep(1)
+    port.reset_input_buffer()
+    send('?')
+    expect('READY 1 BUSY 0')
+    send('こんにちは、こよりです。')
+    expect('START')
+    expect('DONE コンニチワ↓、コヨリデス↓')
+    send('このちいさなマイコンでつくっています。')
+    expect('START')
+    time.sleep(.45)
+    send('?')
+    expect('READY 1 BUSY 1')
+    send('!')
+    expect('ERR stopped')
+    send('マイコンです。')
+    expect('START')
+    expect('DONE マイコンデス↓')
+    send('か'*45)
+    expect('START')
+    expect('ERR over 64')
+    send('ESP32は3.3Vです。')
+    expect('START')
+    expect('DONE ')
+    send('?')
+    expect('READY 1 BUSY 0')
+    print('PASS')

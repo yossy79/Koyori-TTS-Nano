@@ -7,7 +7,7 @@ namespace koyori {
 class Voice {
  public:
   bool prepare(const std::string& text);
-  bool play(Sink sink);
+  bool play(Sink sink, Controls opts={});
   bool say(const std::string& text, Sink sink) { return prepare(text) && play(sink); }
   int phoneCount() const { return count_; }
   const std::string& kana() const { return kana_; }

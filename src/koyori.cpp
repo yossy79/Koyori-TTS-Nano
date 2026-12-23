@@ -4,6 +4,9 @@
 #include <cmath>
 #include <cstring>
 #include <cstdint>
+#if defined(ARDUINO_ARCH_ESP32) && defined(CONFIG_IDF_TARGET_ESP32S3) && __has_include("dsps_fft2r.h") && !defined(KOYORI_ESP_DSP)
+#define KOYORI_ESP_DSP
+#endif
 #ifdef KOYORI_ESP_DSP
 #include "../mcu/esp32s3/library/fft.h"
 #else
@@ -24,7 +27,7 @@ alignas(16) static float fft[1024];
 #include "ddsp/fft.h"
 static float win[256],wind[512],mix[257],g[257],w[257],acc[768],row[270];
 static int ix[257];
-static bool synth(int frames,koyori::Sink sink){
+static bool synth(int frames,koyori::Sink sink,koyori::Controls opts){
  memset(acc,0,sizeof(acc));
  double phase=.5;
  uint32_t rng=2081;
@@ -33,7 +36,7 @@ static bool synth(int frames,koyori::Sink sink){
  for(int j=0;j<frames+2;j++){
   if(j<frames){
    a34::control(j,frames,row);
-   float hz=row[0];
+   float hz=row[0]*opts.pitch;
    for(int k=0;k<=256;k++){
     int m=ix[k]+1;
     float a=row[m]+(row[m+1]-row[m])*w[k];
@@ -64,7 +67,7 @@ static bool synth(int frames,koyori::Sink sink){
    int16_t pcm[128];
    for(int k=0;k<128;k++){
     if(!std::isfinite(acc[k]))return false;
-    pcm[k]=int16_t(lrintf(constrain(acc[k]*45000.f,-32767.f,32767.f)));
+    pcm[k]=int16_t(lrintf(constrain(acc[k]*45000.f*opts.gain,-32767.f,32767.f)));
    }
    if(!sink(pcm,128))return false;
   }
@@ -78,7 +81,7 @@ koyori::Input koyori::example(int i){
  return i>=0&&i<exampleCount?examples[i]:Input{nullptr,0};
 }
 namespace koyori {
-static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw){
+static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw,Controls opts={}){
  static bool busy=false,ready=false;
  if(!sink||busy||!e.x||e.n<1||e.n>maxPhones)return false;
  if(!ready){
@@ -103,13 +106,17 @@ static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw){
  }
  packed=realFFT;
  busy=true;
- const int n=a34::encode(e.n);
- bool ok=n>0&&synth(n,sink);
+ const int n=a34::encode(e.n,opts.speed);
+ bool ok=n>0&&synth(n,sink,opts);
  busy=false;
  return ok;
 }
 
 
+bool renderControlled(Input e,Sink sink,Controls c){
+ if(!(c.speed>=.5f&&c.speed<=2&&c.pitch>=.5f&&c.pitch<=2&&c.gain>=0&&c.gain<=1))return false;
+ return renderImpl(e,sink,true,true,c);
+}
 bool render(Input e,Sink s,bool fft){return renderImpl(e,s,fft,false);}
 bool renderRaw(Input e,Sink s,bool fft){return renderImpl(e,s,fft,true);}
 }

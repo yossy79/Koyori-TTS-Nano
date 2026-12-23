@@ -15,7 +15,7 @@ bool Voice::prepare(const std::string& text) {
   return true;
 }
 
-bool Voice::play(Sink sink) {
+bool Voice::play(Sink sink, Controls opts) {
   if (playing_) return false;
   if (!count_) {
     error_ = "no prepared speech";
@@ -23,7 +23,7 @@ bool Voice::play(Sink sink) {
   }
   error_.clear();
   playing_ = true;
-  const bool ok = renderRaw({features_, count_}, sink);
+  const bool ok = renderControlled({features_, count_}, sink, opts);
   playing_ = false;
   if (!ok) error_ = "render or PCM sink failed";
   return ok;

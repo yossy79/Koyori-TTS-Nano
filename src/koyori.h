@@ -7,6 +7,8 @@ using Sink=bool (*)(const int16_t*,int);
 Input example(int index);
 // Synchronous. Sink receives temporary PCM blocks. Only one active call.
 // A34 raw 18-column input. Legacy examples use render().
+struct Controls { float speed=1, pitch=1, gain=1; };
+bool renderControlled(Input input, Sink sink, Controls controls);
 bool renderRaw(Input input, Sink sink, bool realFFT=true);
 bool render(Input input, Sink sink, bool realFFT=true);
 }

@@ -14,13 +14,33 @@ ESP32-S3とPCで動く日本語音声合成エンジンです。話者は **Koyo
 
 [試聴ページ](docs/index.html) をローカルで開き、「合成して再生」を押してください。ブラウザ版は漢字の読みも推定します。入力文と生成音声は端末内で処理します。[ビルドとテスト](tools/web/README.md)
 
-## 動かし方
+## Arduino IDE / PlatformIO
+
+[Arduino ライブラリの導入と API](ARDUINO.md) ｜ [8つのスケッチ例](examples/)
+
+Atom S3R と Echo Base は PSRAM なしでストリーミング再生できます。M5Unified と M5GFX をインストールしてお使いください。
+
+~~~cpp
+#include <KoyoriNano.h>
+#include <KoyoriNanoM5.h>
+
+KoyoriNanoM5 speaker;
+KoyoriNano voice;
+
+void setup() {
+  if (speaker.begin() && voice.begin(speaker))
+    voice.say("こんにちは、こよりです。");
+}
+void loop() { delay(10); }
+~~~
+
+### シリアル入力デモ
 
 Atom S3RにEcho Baseを接続し、PlatformIOでビルドします。
 
     pio run -e atoms3r
 
-試験アプリはUSBシリアルでUTF-8の文を改行区切りで受け付けます。115200 bpsで「こんにちは、こよりです。」を送ってください。再生バッファにPSRAMを使います。
+試験アプリはUSBシリアルでUTF-8の文を改行区切りで受け付けます。115200 bpsで「こんにちは、こよりです。」を送ってください。再生中に ! を1行送ると停止します。
 
 [かな・英数字入力とアクセント指定、PCテスト](G2P-Nano.md) ｜ [モデルカード](speakers/koyori/MODEL_CARD.md)
 
