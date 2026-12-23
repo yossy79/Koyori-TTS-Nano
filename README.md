@@ -2,6 +2,15 @@
 
 ESP32-S3とPCで動く日本語音声合成エンジンです。話者は **Koyori**（合成音声）。サンプリング周波数は24 kHz、出力は16ビットモノラルです。
 
+[English](README.en.md) · [Arduino 導入手順](ARDUINO.md) · [実測結果](TECHNICAL.md) · [変更履歴](CHANGELOG.md)
+
+| 環境 | 入力 | 出力 |
+|---|---|---|
+| Arduino / ESP32-S3 | かな・カナ・英数字・対応記号 | M5Unified、標準 I2S、PCM コールバック |
+| ブラウザ | 上記に加えて漢字の読みを推定 | 端末内で合成・再生 |
+
+Atom S3R（240 MHz）で読み変換込み **2.58倍速**。PSRAM 無効、ネット接続不要。64音素までの短文を対象にしています。再生バッファは 6 KiB で、合成全体のメモリ使用量は[測定条件](TECHNICAL.md)をご覧ください。
+
 ## 利用条件
 
 [配布物ごとの条件](LICENSING.md)をご確認ください。自作コードはApache-2.0です。重みを含むヘッダーと組み込み製品のモデル部分には [Koyori Model License 2.0](LICENSE-model.md) と [Koyori Voice Terms 1.0](speakers/koyori/NOTICE.md) が適用されます。
@@ -12,7 +21,7 @@ ESP32-S3とPCで動く日本語音声合成エンジンです。話者は **Koyo
 
 ## ブラウザで試す
 
-[試聴ページ](docs/index.html) をローカルで開き、「合成して再生」を押してください。ブラウザ版は漢字の読みも推定します。入力文と生成音声は端末内で処理します。[ビルドとテスト](tools/web/README.md)
+ブラウザ版の ZIP を展開して [index.html](docs/index.html) を開き、「合成して再生」を押してください。ブラウザ版は漢字の読みも推定します。入力文と生成音声は端末内で処理します。[ビルドとテスト](tools/web/README.md)
 
 ## Arduino IDE / PlatformIO
 
@@ -33,6 +42,8 @@ void setup() {
 }
 void loop() { delay(10); }
 ~~~
+
+Arduino IDE ではリリース添付の KoyoriNano-2.0.0.zip を使用します。ソースから ZIP を作るには Python 3 で `python tools/package_arduino.py` を実行してください。
 
 ### シリアル入力デモ
 

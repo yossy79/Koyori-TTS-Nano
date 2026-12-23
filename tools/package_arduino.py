@@ -1,6 +1,6 @@
 """Build the Arduino Library Manager style ZIP from the repository root."""
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 root=Path(__file__).resolve().parents[1]
 files=['library.properties','library.json','LICENSE','LICENSE-model.md','LICENSING.md',
@@ -13,9 +13,13 @@ for directory in ['src','examples','speakers/koyori']:
 out=root/'.build/KoyoriNano-2.0.0.zip'
 out.parent.mkdir(exist_ok=True)
 with ZipFile(out,'w',ZIP_DEFLATED) as z:
-    for name in files:
-        z.write(root/name,'KoyoriNano/'+name)
-    z.write(root/'ARDUINO.md','KoyoriNano/README.md')
+    for name in files+['README.md']:
+        source=root/('ARDUINO.md' if name=='README.md' else name)
+        data=source.read_bytes().replace(b'\r\n',b'\n')
+        info=ZipInfo('KoyoriNano/'+name)
+        info.create_system=3
+        info.external_attr=0o100644 << 16
+        z.writestr(info,data,compress_type=ZIP_DEFLATED)
 with ZipFile(out) as z:
     assert z.testzip() is None
     assert sum(p.endswith('.ino') for p in z.namelist())==8

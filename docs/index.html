@@ -181,7 +181,7 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 <path d="M-12 16q12 14 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
 <path d="M-34 10h10M24 10h10" stroke="#eab2a1" stroke-width="5" stroke-linecap="round"/>
 </g></svg>
-<div class="row"><small id="track">SAMPLE 02 / 07</small><small>24 kHz · MONO</small></div>
+<div class="row"><small id="track">SAMPLE 01 / 07</small><small>24 kHz · MONO</small></div>
 </div>
 </div><div class="voice" id="voice"><span>声　Koyori</span><a href="#terms">利用条件を広げる</a><a href="#voice">利用条件を閉じる</a></div>
 <aside tabindex="0" id="terms" aria-label="音声の利用条件">
@@ -221,8 +221,8 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 <section id="spec">
 <div class="tag">PERFORMANCE</div>
 <h2>Atom S3R での合成性能</h2>
-<div class="stats"><div>1秒の声を作る時間<strong>0.38 <span>秒</span></strong></div><div>サンプリング周波数<strong>24 <span>kHz</span></strong></div><div>1文の上限<strong>64 <span>音素</span></strong></div></div>
-<p class="note">Atom S3R（240 MHz）と Echo Base で8文を合成。読み変換から波形生成まで合計で実時間の2.60倍速。転送と再生を除き、再生用にPSRAMを使用。「こより」のアクセント調整前の測定です。</p>
+<div class="stats"><div>1秒の声を作る時間<strong>0.39 <span>秒</span></strong></div><div>サンプリング周波数<strong>24 <span>kHz</span></strong></div><div>1文の上限<strong>64 <span>音素</span></strong></div></div>
+<p class="note">Atom S3R（240 MHz、PSRAM 無効）で8文を1周予熱後に3周測定。読み変換と波形生成で実時間の2.58倍速。転送とスピーカー再生を除くマイコン上の測定値です。</p>
 </section>
 <section id="credits">
 <div class="tag">CREDITS</div><h2>音声資料と配布範囲</h2>
@@ -231,7 +231,7 @@ button[aria-pressed=true],#choices button[aria-pressed=true]:hover{background:va
 </section>
 </main>
 <footer><strong>Koyori-TTS Nano</strong><a href="https://github.com/yossy79/Koyori-TTS-Nano">ソースコード ↗</a></footer>
-<script src="assets/nano.js?v=v2-a34-2"></script>
-<script src="engine.js?v=v2-a34"></script>
-<script src="app.js?v=v2-a34"></script>
+<script src="assets/nano.js?v=2.0.0"></script>
+<script src="engine.js?v=2.0.0"></script>
+<script src="app.js?v=2.0.0"></script>
 </body></html>
