@@ -14,6 +14,10 @@
 
 配布版の英字補正表のキーは ASCII で最長14文字です。学習資料に対する権利は各権利者に帰属します。原資料を再利用する場合は [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)・[CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) など該当する条件を確認してください。
 
+## WebAssembly
+
+ブラウザ版は漢字の読み推定器も同梱します。WASI SDK 25 を使用しています。[WebAssembly ランタイムの権利表示](WASM-NOTICES.txt)を参照してください。
+
 ## ビルドとテスト
 
 | 依存関係 | 用途 |
