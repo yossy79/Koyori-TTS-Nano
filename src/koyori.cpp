@@ -4,7 +4,7 @@
 #include <cmath>
 #include <cstring>
 #include <cstdint>
-#if defined(ARDUINO_ARCH_ESP32) && defined(CONFIG_IDF_TARGET_ESP32S3) && __has_include("dsps_fft2r.h") && !defined(KOYORI_ESP_DSP)
+#if defined(ARDUINO_ARCH_ESP32) && (defined(CONFIG_IDF_TARGET_ESP32S3) || defined(CONFIG_IDF_TARGET_ESP32P4)) && __has_include("dsps_fft2r.h") && !defined(KOYORI_ESP_DSP)
 #define KOYORI_ESP_DSP
 #endif
 #ifdef KOYORI_ESP_DSP
