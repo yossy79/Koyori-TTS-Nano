@@ -1,6 +1,11 @@
 static void transform(int size=512){
 #ifdef KOYORI_ESP_DSP
+#ifdef CONFIG_IDF_TARGET_ESP32P4
+ // arp4 hardware loops can be corrupted by interrupts (espressif/esp-dsp#119).
+ dsps_fft2r_fc32_ansi(fft,size);
+#else
  dsps_fft2r_fc32_aes3(fft,size);
+#endif
  dsps_bit_rev_fc32(fft,size);
 #else
  for(int i=1,j=0;i<size;i++){
