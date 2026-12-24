@@ -1,6 +1,9 @@
-# 未リリース
+# v2.0.1
 
 - ESP32-P4 に対応。M5Stack Tab5 用の PlatformIO 環境 tab5 を追加。
+- 既存の API と音声モデルに変更はありません。
+
+@kyoro さんによる [PR #1](https://github.com/yossy79/Koyori-TTS-Nano/pull/1) での実測では、Waveshare ESP32-P4-NANO（400 MHz）で実時間の4.36倍速、最初の128サンプルまで平均45.3 msでした。Tab5 はビルド確認のみで、実機動作は未確認です。移植と検証に感謝します！
 
 # v2.0
 

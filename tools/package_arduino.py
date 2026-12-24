@@ -1,4 +1,5 @@
 """Build the Arduino Library Manager style ZIP from the repository root."""
+import json
 from pathlib import Path
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -10,7 +11,8 @@ files=['library.properties','library.json','LICENSE','LICENSE-model.md','LICENSI
 for directory in ['src','examples','speakers/koyori']:
     files.extend(sorted(p.relative_to(root).as_posix() for p in (root/directory).rglob('*')
                         if p.is_file() and p.suffix in {'.h','.cpp','.inc','.ino','.tsv','.md'}))
-out=root/'.build/KoyoriNano-2.0.0.zip'
+version=json.loads((root/'library.json').read_text(encoding='utf8'))['version']
+out=root/f'.build/KoyoriNano-{version}.zip'
 out.parent.mkdir(exist_ok=True)
 with ZipFile(out,'w',ZIP_DEFLATED) as z:
     for name in files+['README.md']:

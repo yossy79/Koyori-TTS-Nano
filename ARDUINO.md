@@ -1,11 +1,11 @@
-# KoyoriNano 2.0.0
+# KoyoriNano 2.0.1
 
 ESP32-S3・ESP32-P4 向けの日本語音声合成ライブラリです。話者は合成音声 Koyori です。利用前に [音声利用条件](speakers/koyori/NOTICE.md) と [モデル規約](LICENSE-model.md) を確認してください。組み込み製品でも話者と利用条件を利用者に示してください。
 
 ## Arduino IDE
 
 1. ボードマネージャーで Espressif Systems の esp32 を導入します。検証版は 3.3.7 です。
-2. 「スケッチ」→「ライブラリをインクルード」→「.ZIP形式のライブラリをインストール」で KoyoriNano-2.0.0.zip を選択します。
+2. 「スケッチ」→「ライブラリをインクルード」→「.ZIP形式のライブラリをインストール」で KoyoriNano-2.0.1.zip を選択します。
 3. M5 機器ではライブラリマネージャーから M5Unified と M5GFX を追加します。検証版はともに 0.3.0 です。I2S と PCM の例には不要です。
 4. Atom S3R と Echo Base を接続し、ESP32S3 Dev Module、Flash Size 8MB、USB CDC On Boot Enabled、PSRAM Disabled を選びます。
 5. 「ファイル」→「スケッチ例」→「KoyoriNano」から 01_HelloKoyori を開きます。書き込むと起動時に一回再生します。

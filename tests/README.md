@@ -29,4 +29,4 @@ PlatformIO の atoms3r 環境も 04_SerialTTS を使用します。Atom S3R + Ec
 
 ## 配布
 
-python tools/package_arduino.py で .build/KoyoriNano-2.0.0.zip を作成します。展開先の KoyoriNano を --library に指定して examples/08_PCMCallback をビルドすれば、M5 ライブラリに依存しない経路を検査できます。
+python tools/package_arduino.py で .build/KoyoriNano-2.0.1.zip を作成します。展開先の KoyoriNano を --library に指定して examples/08_PCMCallback をビルドすれば、M5 ライブラリに依存しない経路を検査できます。
