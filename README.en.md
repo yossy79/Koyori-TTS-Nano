@@ -7,7 +7,7 @@ Offline Japanese speech synthesis for ESP32, ESP32-S3, ESP32-P4 and browsers. Th
 ## Try it
 
 - Browser — Extract the browser ZIP and open [index.html](docs/index.html). Text and speech stay on the device.
-- Arduino IDE — Install KoyoriNano-2.0.1.zip using Add .ZIP Library. For Atom S3R with Echo Base, install M5Unified and M5GFX (tested with 0.3.0 of each). Open [01_HelloKoyori](examples/01_HelloKoyori/01_HelloKoyori.ino). The ESP32 Arduino core was tested with 3.3.7.
+- Arduino IDE — Install KoyoriNano-2.0.2.zip using Add .ZIP Library. For Atom S3R with Echo Base, install M5Unified and M5GFX (tested with 0.3.0 of each). Open [01_HelloKoyori](examples/01_HelloKoyori/01_HelloKoyori.ino). The ESP32 Arduino core was tested with 3.3.7.
 - PlatformIO — Run `pio run -e atoms3r` to build the serial demo, `pio run -e tab5` for M5Stack Tab5 (ESP32-P4), or `pio run -e atomecho` for the original Atom Echo (Atom Voice). Send a line of UTF-8 text at 115200 baud. Send ! on its own line to stop playback.
 
 Measured on Atom S3R at 240 MHz with PSRAM disabled, the engine generated speech at 2.58 times real time. This includes text processing and excludes speaker playback and serial transfer.

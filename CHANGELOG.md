@@ -1,3 +1,10 @@
+# v2.0.2
+
+- 初代 ESP32 に対応し、旧 M5Stack Atom Echo（Atom Voice）用の PlatformIO 環境 `atomecho` を追加。
+- A34 の作業領域を入力上限の64音素に合わせ、静的 RAM を27,008バイト削減。公開 API と音声モデルは従来どおりです。
+
+@ochisamu さんによる [PR #2](https://github.com/yossy79/Koyori-TTS-Nano/pull/2) では、PSRAM なしの旧 Atom Echo で内蔵スピーカーからの再生と停止・再開を確認しました。対応と実機検証に感謝します！
+
 # v2.0.1
 
 - ESP32-P4 に対応。M5Stack Tab5 用の PlatformIO 環境 tab5 を追加。
