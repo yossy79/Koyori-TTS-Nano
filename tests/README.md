@@ -23,7 +23,7 @@ api.cpp は標準設定と従来 API の波形一致、話速・ピッチ・音�
 arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=8M,PartitionScheme=default_8MB,PSRAM=disabled --library . examples/04_SerialTTS
 ~~~
 
-PlatformIO の atoms3r 環境も 04_SerialTTS を使用します。Atom S3R + Echo Base にこの例を書き込んだ後、シリアルモニターを閉じて python tests/atom.py COM3 を実行します。COM3 は実際のポートに置き換えてください。pyserial が必要です。スピーカーから音が出ます。
+PlatformIO の atoms3r（Atom S3R + Echo Base）と atomecho（旧 Atom Echo）は 04_SerialTTS を使用します。対象の環境で書き込んだ後、シリアルモニターを閉じて python tests/atom.py COM3 を実行します。COM3 は実際のポートに置き換えてください。pyserial が必要です。スピーカーから音が出ます。
 
 実機テストはシリアル応答、停止と復帰、上限超過、PSRAM と空きヒープを確認します。音響的な音質やアナログ出力、MAX98357A の動作は測定しません。
 

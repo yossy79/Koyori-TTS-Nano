@@ -1,7 +1,7 @@
 #pragma once
 namespace a34 {
 #include "../speakers/koyori/model/a34_weights.h"
-constexpr int Max=96;
+constexpr int Max=koyori::maxPhones;
 static float H[Max][96],T[Max][96],input[Max][18];
 static int duration[Max],phones,phone,frame;
 static float points[5][76],pros[5][2];

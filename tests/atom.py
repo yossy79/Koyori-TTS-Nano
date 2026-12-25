@@ -1,4 +1,4 @@
-"""Run with an Atom S3R + Echo Base flashed with example 04. Plays audio."""
+"""Run with an Atom S3R + Echo Base or an original Atom Echo flashed with example 04. Plays audio."""
 import sys
 import time
 import serial
