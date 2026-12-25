@@ -51,9 +51,7 @@ Atom S3RにEcho Baseを接続し、PlatformIOでビルドします。
 
     pio run -e atoms3r
 
-旧 [Atom Echo（Atom Voice）](https://docs.m5stack.com/en/atom/Atom_Voice) では `pio run -e atomecho -t upload` で書き込みます。内蔵スピーカーを使うので Echo Base は不要です。正面ボタンを押すと「こんにちは、こよりです。」と発声し、再生中に押すと停止します。
-
-M5Stack Tab5（ESP32-P4）では `pio run -e tab5` を使います。
+M5Stack Tab5（ESP32-P4）では `pio run -e tab5`、旧 Atom Echo（Atom Voice）では `pio run -e atomecho` を使います。
 
 試験アプリはUSBシリアルでUTF-8の文を改行区切りで受け付けます。115200 bpsで「こんにちは、こよりです。」を送ってください。再生中に ! を1行送ると停止します。
 

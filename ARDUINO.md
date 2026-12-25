@@ -24,20 +24,11 @@ void setup() {
 void loop() { delay(10); }
 ~~~
 
+旧 Atom Echo（Atom Voice）では ESP32 Dev Module を選び、04_SerialTTS 冒頭の `#define KOYORI_ATOM_ECHO` を有効にしてください。内蔵スピーカーを使うため、Echo Base、M5Unified、M5GFX は不要です。
+
 ## PlatformIO
 
-このリポジトリでは pio run -e atoms3r で 04_SerialTTS をビルドします。M5Stack Tab5（ESP32-P4）では pio run -e tab5 を使います。別プロジェクトに組み込む場合は ZIP の KoyoriNano フォルダを lib/ に展開してください。M5 利用時は M5Unified と M5GFX を lib_deps に指定します。ESP32 Arduino Core 3.x と C++17 以降が必要です。
-
-## 旧 Atom Echo（Atom Voice、ESP32-PICO-D4）
-
-[Atom Voice](https://docs.m5stack.com/en/atom/Atom_Voice) の内蔵スピーカーを標準 I2S（BCLK 19、WS 33、DOUT 22）で使います。Echo Base、M5Unified、M5GFX は不要です。音声用の GPIO 19、22、23、33 に外部機器を接続しないでください。
-
-- PlatformIO では `pio run -e atomecho -t upload` で 04_SerialTTS を書き込みます。複数の機器がある場合は `--upload-port COM5` のように対象ポートを指定します。
-- Arduino IDE ではこのソースから `python tools/package_arduino.py` で作った ZIP を導入し、ESP32 Dev Module（Flash 4 MB、PSRAM Disabled）を選択します。04_SerialTTS の冒頭の `#define KOYORI_ATOM_ECHO` を有効にして書き込みます。
-
-正面ボタンを押すと挨拶を再生し、再生中に押すと停止します。シリアルからも文章を送れます。音量は `voice.setVolume(20)` で調整できます。
-
-LED は待機中に緑、合成・再生中に青く光ります。赤く光った場合は初期化に失敗しています。
+このリポジトリでは pio run -e atoms3r で 04_SerialTTS をビルドします。M5Stack Tab5（ESP32-P4）では pio run -e tab5、旧 Atom Echo（Atom Voice）では pio run -e atomecho を使います。別プロジェクトに組み込む場合は ZIP の KoyoriNano フォルダを lib/ に展開してください。M5 利用時は M5Unified と M5GFX を lib_deps に指定します。ESP32 Arduino Core 3.x と C++17 以降が必要です。
 
 ## スケッチ例
 
