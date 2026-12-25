@@ -35,7 +35,9 @@ void loop() { delay(10); }
 - PlatformIO では `pio run -e atomecho -t upload` で 04_SerialTTS を書き込みます。複数の機器がある場合は `--upload-port COM5` のように対象ポートを指定します。
 - Arduino IDE ではこのソースから `python tools/package_arduino.py` で作った ZIP を導入し、ESP32 Dev Module（Flash 4 MB、PSRAM Disabled）を選択します。04_SerialTTS の冒頭の `#define KOYORI_ATOM_ECHO` を有効にして書き込みます。
 
-緑は待機中、青は合成・再生中、赤は初期化失敗です。正面ボタンで挨拶を再生し、再生中に押すと停止します。シリアル入力にも対応します。音量は `voice.setVolume(15)` から調整できます。
+正面ボタンを押すと挨拶を再生し、再生中に押すと停止します。シリアルからも文章を送れます。音量は `voice.setVolume(20)` で調整できます。
+
+LED は待機中に緑、合成・再生中に青く光ります。赤く光った場合は初期化に失敗しています。
 
 ## スケッチ例
 

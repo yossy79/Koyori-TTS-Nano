@@ -28,7 +28,7 @@ void setup() {
 #ifdef KOYORI_ATOM_ECHO
   pinMode(buttonPin,INPUT);
   ready=speaker.begin(19,33,22) && voice.begin(speaker); // NS4168 BCLK, WS, DATA
-  voice.setVolume(15);
+  voice.setVolume(20);
   rgbLedWrite(ledPin,ready?0:12,ready?8:0,0);
   Serial.begin(115200);
   Serial.println("Koyori / Send TERMS for voice terms");
