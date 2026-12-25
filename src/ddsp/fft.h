@@ -3,6 +3,8 @@ static void transform(int size=512){
 #ifdef CONFIG_IDF_TARGET_ESP32P4
  // arp4 hardware loops can be corrupted by interrupts (espressif/esp-dsp#119).
  dsps_fft2r_fc32_ansi(fft,size);
+#elif defined(CONFIG_IDF_TARGET_ESP32)
+ dsps_fft2r_fc32_ae32(fft,size);
 #else
  dsps_fft2r_fc32_aes3(fft,size);
 #endif

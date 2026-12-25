@@ -1,5 +1,6 @@
 #pragma once
 #include <cassert>
+#include <stddef.h>
 #include <cstdint>
 #include <deque>
 #include <vector>

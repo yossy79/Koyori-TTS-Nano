@@ -36,6 +36,8 @@ int main(int argc,char** argv) {
   std::string limit;
   for(int i=0;i<31;i++)limit+="か";
   assert(voice.prepare(limit) && voice.phoneCount()==64);
+  audio.clear();
+  assert(voice.play(push) && !audio.empty());
   assert(!voice.prepare(limit+"か") && voice.phoneCount()==0);
   assert(!voice.prepare(std::string(1025,'x')));
   assert(!voice.prepare("{あめ:3}"));

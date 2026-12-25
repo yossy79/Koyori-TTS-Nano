@@ -1,6 +1,6 @@
 # KoyoriNano 2.0.1
 
-ESP32-S3・ESP32-P4 向けの日本語音声合成ライブラリです。話者は合成音声 Koyori です。利用前に [音声利用条件](speakers/koyori/NOTICE.md) と [モデル規約](LICENSE-model.md) を確認してください。組み込み製品でも話者と利用条件を利用者に示してください。
+ESP32・ESP32-S3・ESP32-P4 向けの日本語音声合成ライブラリです。話者は合成音声 Koyori です。利用前に [音声利用条件](speakers/koyori/NOTICE.md) と [モデル規約](LICENSE-model.md) を確認してください。組み込み製品でも話者と利用条件を利用者に示してください。
 
 ## Arduino IDE
 
@@ -24,9 +24,11 @@ void setup() {
 void loop() { delay(10); }
 ~~~
 
+旧 Atom Echo（Atom Voice）では ESP32 Dev Module を選び、04_SerialTTS 冒頭の `#define KOYORI_ATOM_ECHO` を有効にしてください。内蔵スピーカーを使うため、Echo Base、M5Unified、M5GFX は不要です。
+
 ## PlatformIO
 
-このリポジトリでは pio run -e atoms3r で 04_SerialTTS をビルドします。M5Stack Tab5（ESP32-P4）では pio run -e tab5 を使います。別プロジェクトに組み込む場合は ZIP の KoyoriNano フォルダを lib/ に展開してください。M5 利用時は M5Unified と M5GFX を lib_deps に指定します。ESP32 Arduino Core 3.x と C++17 以降が必要です。
+このリポジトリでは pio run -e atoms3r で 04_SerialTTS をビルドします。M5Stack Tab5（ESP32-P4）では pio run -e tab5、旧 Atom Echo（Atom Voice）では pio run -e atomecho を使います。別プロジェクトに組み込む場合は ZIP の KoyoriNano フォルダを lib/ に展開してください。M5 利用時は M5Unified と M5GFX を lib_deps に指定します。ESP32 Arduino Core 3.x と C++17 以降が必要です。
 
 ## スケッチ例
 
