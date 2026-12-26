@@ -1,5 +1,6 @@
 #include <cstdint>
 #include "reading.h"
+#include "../fixed/target.h"
 namespace micro { constexpr int limit=112; }
 #include <algorithm>
 #include <cmath>
@@ -160,6 +161,10 @@ struct Tensor {
 };
 static_assert(sizeof(moras)/sizeof *moras==143);
 static_assert(sizeof weights==143*C+4*(3*C*C+C)+4*C+4+11*4);
+#ifdef KOYORI_FIXED
+#include "../fixed/math.h"
+#include "../fixed/accent.h"
+#else
 using Row=float[C];
 void predict(const int* ids,int n,float z[][4],Row* x,Row* y){
  auto p=weights;
@@ -191,6 +196,7 @@ void predict(const int* ids,int n,float z[][4],Row* x,Row* y){
   for(int a=0;a<C;a++)z[i][k]+=w[k*C+a]*x[i][a];
  }
 }
+#endif
 int mora(const Text& s,size_t pos,int len){
  for(int i=1;i<143;i++)if(s.compare(pos,len,moras[i].key)==0&&moras[i].key[len-1])return i;
  return 0;

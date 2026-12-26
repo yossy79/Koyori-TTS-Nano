@@ -2,7 +2,7 @@
 
 [日本語](README.md) · [Arduino examples](examples/) · [Benchmarks](TECHNICAL.md)
 
-Offline Japanese speech synthesis for ESP32, ESP32-S3, ESP32-P4 and browsers. The synthetic voice is **Koyori**. Output is 24 kHz, mono, signed 16-bit PCM. Arduino accepts kana, letters, numbers and supported symbols. The browser also estimates kanji readings. Split long sentences at punctuation to stay within 64 phonemes including pauses.
+Offline Japanese speech synthesis for ESP32, ESP32-C3, ESP32-S3, ESP32-P4 and browsers. The synthetic voice is **Koyori**. Output is 24 kHz, mono, signed 16-bit PCM. Arduino accepts kana, letters, numbers and supported symbols. The browser also estimates kanji readings. Split long sentences at punctuation to stay within 64 phonemes including pauses.
 
 ## Try it
 

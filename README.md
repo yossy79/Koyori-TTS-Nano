@@ -1,12 +1,12 @@
 # Koyori-TTS Nano v2.0.2
 
-ESP32・ESP32-S3・ESP32-P4とPCで動く日本語音声合成エンジンです。話者は **Koyori**（合成音声）。サンプリング周波数は24 kHz、出力は16ビットモノラルです。
+ESP32・ESP32-C3・ESP32-S3・ESP32-P4とPCで動く日本語音声合成エンジンです。話者は **Koyori**（合成音声）。サンプリング周波数は24 kHz、出力は16ビットモノラルです。
 
 [English](README.en.md) · [Arduino 導入手順](ARDUINO.md) · [実測結果](TECHNICAL.md) · [変更履歴](CHANGELOG.md)
 
 | 環境 | 入力 | 出力 |
 |---|---|---|
-| Arduino / ESP32・ESP32-S3・ESP32-P4 | かな・カナ・英数字・対応記号 | M5Unified、標準 I2S、PCM コールバック |
+| Arduino / ESP32・ESP32-C3・ESP32-S3・ESP32-P4 | かな・カナ・英数字・対応記号 | M5Unified、標準 I2S、PCM コールバック |
 | ブラウザ | 上記に加えて漢字の読みを推定 | 端末内で合成・再生 |
 
 Atom S3R（240 MHz）で読み変換込み **2.58倍速**。PSRAM 無効、ネット接続不要。64音素までの短文を対象にしています。再生バッファは 6 KiB で、合成全体のメモリ使用量は[測定条件](TECHNICAL.md)をご覧ください。
