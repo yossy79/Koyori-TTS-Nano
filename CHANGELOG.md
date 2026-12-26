@@ -1,7 +1,9 @@
-# 未リリース
+# v2.0.3
 
 - ESP32-C3 に対応。FPU がないため、読み推定・A34・Pulse DDSP を整数演算で行う経路を src/fixed に追加。
 - 他の機種の合成処理、公開 API、音声モデルに変更はありません。
+
+@kyoro さん、ESP32-C3 対応の [PR #3](https://github.com/yossy79/Koyori-TTS-Nano/pull/3) をありがとうございます！
 
 # v2.0.2
 
