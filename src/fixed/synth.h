@@ -41,12 +41,15 @@ static void transform(){
   if(i<j){std::swap(fft[2*i],fft[2*j]);std::swap(fft[2*i+1],fft[2*j+1]);}
  }
  for(int d=1;d<256;d*=4){
-  int32_t *const end=fft+512;
-  for(int32_t *p=fft;p<end;p+=8*d)step(p,d,p[2*d],p[2*d+1],p[4*d],p[4*d+1],p[6*d],p[6*d+1]);
+  for(int i=0;i<512;i+=8*d){
+   int32_t *const p=fft+i;
+   step(p,d,p[2*d],p[2*d+1],p[4*d],p[4*d+1],p[6*d],p[6*d+1]);
+  }
   for(int j=1;j<d;j++){
    const int t=j*(64/d);
    const Turn u(t),v(2*t),z(3*t);
-   for(int32_t *p=fft+2*j;p<end;p+=8*d){
+   for(int i=2*j;i<512;i+=8*d){
+    int32_t *const p=fft+i;
     const int32_t bx=p[2*d],by=p[2*d+1],cx=p[4*d],cy=p[4*d+1],dx=p[6*d],dy=p[6*d+1];
     step(p,d,v.re(bx,by),v.im(bx,by),u.re(cx,cy),u.im(cx,cy),z.re(dx,dy),z.im(dx,dy));
    }
