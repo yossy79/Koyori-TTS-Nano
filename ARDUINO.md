@@ -1,6 +1,6 @@
 # KoyoriNano 2.0.2
 
-ESP32・ESP32-S3・ESP32-P4 向けの日本語音声合成ライブラリです。話者は合成音声 Koyori です。利用前に [音声利用条件](speakers/koyori/NOTICE.md) と [モデル規約](LICENSE-model.md) を確認してください。組み込み製品でも話者と利用条件を利用者に示してください。
+ESP32・ESP32-C3・ESP32-S3・ESP32-P4 向けの日本語音声合成ライブラリです。話者は合成音声 Koyori です。利用前に [音声利用条件](speakers/koyori/NOTICE.md) と [モデル規約](LICENSE-model.md) を確認してください。組み込み製品でも話者と利用条件を利用者に示してください。
 
 ## Arduino IDE
 
@@ -25,6 +25,8 @@ void loop() { delay(10); }
 ~~~
 
 旧 Atom Echo（Atom Voice）では ESP32 Dev Module を選び、04_SerialTTS 冒頭の `#define KOYORI_ATOM_ECHO` を有効にしてください。内蔵スピーカーを使うため、Echo Base、M5Unified、M5GFX は不要です。
+
+ESP32-C3 では ESP32C3 Dev Module を選び、03_I2SSpeaker または 08_PCMCallback を使います。I2S のピン番号はボードに合わせて変更してください。
 
 ## PlatformIO
 

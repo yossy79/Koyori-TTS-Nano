@@ -1,4 +1,5 @@
 #include "koyori.h"
+#include "fixed/target.h"
 
 #include <algorithm>
 #include <cmath>
@@ -22,10 +23,18 @@ namespace {
 using std::max;
 using std::min;
 using Example=koyori::Input;
+#ifdef KOYORI_FIXED
+#include "fixed/math.h"
+#include "fixed/a34.h"
+#else
 #include "a34.h"
+#endif
 #include "examples.inc"
 #include "stats.inc"
 constexpr float pi=3.141592653589793f,tau=2*pi;
+#ifdef KOYORI_FIXED
+#include "fixed/synth.h"
+#else
 alignas(16) static float fft[1024];
 #include "ddsp/fft.h"
 static float win[256],wind[512],mix[257],g[257],w[257],acc[768],row[270];
@@ -78,6 +87,7 @@ static bool synth(int frames,koyori::Sink sink,koyori::Controls opts){
  }
  return true;
 }
+#endif
 
 }
 koyori::Input koyori::example(int i){
@@ -91,9 +101,13 @@ static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw,Controls opts={})
 #ifdef KOYORI_ESP_DSP
   if(dsps_fft2r_init_fc32(nullptr,512)!=0)return false;
 #endif
+#ifdef KOYORI_FIXED
+  initTables();
+#else
   initReal();
   for(int k=0;k<257;k++){ix[k]=a34::bandIndex[k];w[k]=a34::bandWeight[k];}
   for(int k=0;k<256;k++)win[k]=.5f-.5f*cosf(k*tau/256);
+#endif
   ready=true;
  }
  for(int i=0;i<e.n;i++){
@@ -107,7 +121,11 @@ static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw,Controls opts={})
    a34::input[i][j]=raw ? r[j] : r[j]*stdX[j-1]+meanX[j-1];
   }
  }
+#ifdef KOYORI_FIXED
+ (void)realFFT; // The integer transform is always the packed one.
+#else
  packed=realFFT;
+#endif
  busy=true;
  const int n=a34::encode(e.n,opts.speed);
  bool ok=n>0&&synth(n,sink,opts);

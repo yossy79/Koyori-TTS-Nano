@@ -1,3 +1,8 @@
+# 未リリース
+
+- ESP32-C3 に対応。FPU がないため、読み推定・A34・Pulse DDSP を整数演算で行う経路を src/fixed に追加。
+- 他の機種の合成処理、公開 API、音声モデルに変更はありません。
+
 # v2.0.2
 
 - 初代 ESP32 に対応し、旧 M5Stack Atom Echo（Atom Voice）用の PlatformIO 環境 `atomecho` を追加。

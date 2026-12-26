@@ -13,7 +13,7 @@ g++ -std=c++17 -Itests/mocks -Isrc tests/stream.cpp -o .build/stream
 
 api.cpp は標準設定と従来 API の波形一致、話速・ピッチ・音量、入力エラー、非同期処理中の再要求、停止、再開、出力側エラーを調べます。stream.cpp は M5 の再生完了まで元の PCM ポインタを保持するテスト用出力を使い、リングの複数周、端数、停止、書き込み失敗からの復帰を確認します。
 
-既存の g2p.cpp、smoke.cpp、voice.cpp はそれぞれ api.cpp と同じソース構成でビルドできます。ブラウザ版は [WASMの手順](../tools/web/README.md) も実行してください。
+既存の g2p.cpp、smoke.cpp、voice.cpp はそれぞれ api.cpp と同じソース構成でビルドできます。-DKOYORI_FIXED を付けると、ESP32-C3 用の整数演算の経路を PC で検査できます。ブラウザ版は [WASMの手順](../tools/web/README.md) も実行してください。
 
 ## ボード
 
