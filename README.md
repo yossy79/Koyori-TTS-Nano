@@ -1,4 +1,4 @@
-# Koyori-TTS Nano v2.0.3
+# Koyori-TTS Nano v2.1.0
 
 ESP32・ESP32-C3・ESP32-S3・ESP32-P4とPCで動く日本語音声合成エンジンです。話者は **Koyori**（合成音声）。サンプリング周波数は24 kHz、出力は16ビットモノラルです。
 
@@ -9,7 +9,7 @@ ESP32・ESP32-C3・ESP32-S3・ESP32-P4とPCで動く日本語音声合成エン�
 | Arduino / ESP32・ESP32-C3・ESP32-S3・ESP32-P4 | かな・カナ・英数字・対応記号 | M5Unified、標準 I2S、PCM コールバック |
 | ブラウザ | 上記に加えて漢字の読みを推定 | 端末内で合成・再生 |
 
-Atom S3R（240 MHz）で読み変換込み **2.58倍速**。PSRAM 無効、ネット接続不要。64音素までの短文を対象にしています。再生バッファは 6 KiB で、合成全体のメモリ使用量は[測定条件](TECHNICAL.md)をご覧ください。
+v2.1 では音素の長さと声の高さのつながりを改善しました。PSRAM 無効、ネット接続不要。64音素までの短文を対象にしています。再生バッファは 6 KiB で、合成全体のメモリ使用量は[測定条件](TECHNICAL.md)をご覧ください。
 
 ## 利用条件
 
@@ -43,7 +43,7 @@ void setup() {
 void loop() { delay(10); }
 ~~~
 
-Arduino IDE ではリリース添付の KoyoriNano-2.0.3.zip を使用します。ソースから ZIP を作るには Python 3 で `python tools/package_arduino.py` を実行してください。
+Arduino IDE ではリリース添付の KoyoriNano-2.1.0.zip を使用します。ソースから ZIP を作るには Python 3 で `python tools/package_arduino.py` を実行してください。
 
 ### シリアル入力デモ
 

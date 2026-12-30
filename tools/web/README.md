@@ -1,4 +1,4 @@
-# ブラウザ版 v2.0
+# ブラウザ版 v2.1
 
 docs/index.html を直接開けます。配布時は docs 全体を使い、話者と利用条件の表示を保持してください。外部への入力送信はありません。Web Worker が漢字を含む区間にだけ reader.js を使い、全入力を G2P Nano の convertRaw と A34 の renderRaw に渡します。再生は Web Audio の 24 kHz モノラルです。
 
