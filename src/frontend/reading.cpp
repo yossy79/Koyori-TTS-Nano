@@ -105,7 +105,7 @@ string english(string w,bool unit){
  return r;
 }
 bool normalize(const Text& s,string& r,string& err,bool* literal){
- static const Word symbols[]={{"+","プラス"},{"-","マイナス"},{"−","マイナス"},{"×","カケル"},{"*","カケル"},{"÷","ワル"},{"=","イコール"},{"%","パーセント"},{"#","シャープ"},{"&","アンド"},{"@","アットマーク"},{"/","スラッシュ"},{"°","ド"},{"℃","ド"},{"Ω","オーム"},{"<","ショウナリ"},{">","ダイナリ"},{"$","ドル"},{"¥","エン"},{"_","アンダーバー"}};
+ static const Word symbols[]={{"+","プラス"},{"-","マイナス"},{"−","マイナス"},{"×","カケル"},{"*","カケル"},{"÷","ワル"},{"=","イコール"},{"%","パーセント"},{"#","シャープ"},{"&","アンド"},{"@","アットマーク"},{"/","スラッシュ"},{"°","ド"},{"℃","ド"},{"Ω","オーム"},{"<","ショウナリ"},{">","ダイナリ"},{"$","ドル"},{"¥","エン"},{"￥","エン"},{"_","アンダーバー"}};
  for(size_t i=0;i<s.size();){
   char32_t c=s[i],next=s[i+1],prev=i?s[i-1]:0;
   if(digit(c)){
@@ -116,11 +116,16 @@ bool normalize(const Text& s,string& r,string& err,bool* literal){
     whole+=s.substr(i+1,3);i+=4;
    }
    r+=number(whole);
-   if(s[i]==U'年'){r+="ネン";++i;continue;}
+   if(s[i]==U'年'){
+    if(whole.back()=='4')r.resize(r.size()-3); // ヨン -> ヨ
+    r+="ネン";++i;continue;
+   }
    if(s[i]=='.'&&digit(s[i+1])){
     r+="テン";++i;
     while(digit(s[i]))r+=digits[s[i++]-'0'];
    }
+   if(contains(U"¥￥",prev))r+="エン";
+   if(prev=='$')r+="ドル";
    continue;
   }
   if(alpha(c)){
@@ -140,11 +145,13 @@ bool normalize(const Text& s,string& r,string& err,bool* literal){
    if(r.size()/3<cap*2)literal[r.size()/3]=true;
    r+=utf(c);
   }
+  else if(contains(U"~〜",c)&&digit(next)&&(digit(prev)||contains(U"%℃°年",prev)))r+="カラ";
   else if(contains(U"ー~〜",c))r+="ー";
   else if(c=='?')r+="？";
   else if(contains(U" \t\r\n　",c)){if(!(alpha(prev)&&alpha(next))&&!(digit(prev)&&alpha(next)))r+="、";}
   else if(contains(U"、。,.!:;・…「」『』()[]【】\"'“”",c))r+="、";
   else if(c=='-'&&alpha(prev)&&(alpha(next)||digit(next)))continue;
+  else if(contains(U"$¥￥",c)&&digit(next))continue; // Read after the amount.
   else if(auto p=lookup(symbols,sizeof symbols/sizeof *symbols,utf(c)))r+=p;
   else{err="unsupported "+utf(c);return false;}
  }

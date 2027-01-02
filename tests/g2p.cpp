@@ -33,6 +33,15 @@ int main(int argc,char**){
  assert(raw("ですか？")&&x[9]==1&&x[18+15]==1);
  assert(raw("です。")&&x[9]==0&&x[18+15]==0);
  assert(raw("２０２６年")&&k=="ニセンニジュウロクネン");
+ assert(raw("2024年")&&k=="ニセンニジュウヨネン");
+ assert(raw("40年")&&k=="ヨンジュウネン");
+ assert(raw("¥1,000")&&k=="センエン");
+ assert(raw("￥100")&&k=="ヒャクエン");
+ assert(raw("$5.5")&&k=="ゴテンゴドル");
+ assert(raw("5$")&&k=="ゴドル");
+ assert(raw("10〜20")&&k=="ジュウカラニジュウ");
+ assert(raw("20℃～25℃")&&k=="ニジュウドカラニジュウゴド");
+ assert(raw("わ〜い")&&k=="ワーイ");
  assert(raw("３．１４％")&&k=="サンテンイチヨンパーセント");
  assert(raw("25℃")&&k=="ニジュウゴド");
  assert(raw("ＡＩ＋ＵＳＢ")&&k.find("プラス")!=std::string::npos);
