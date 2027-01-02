@@ -17,7 +17,7 @@ bool KoyoriNano::begin(koyori::Sink fn) {
   return true;
 }
 bool KoyoriNano::setSpeed(float v) {
-  if (isSpeaking() || !(v>=.5f && v<=2)) return false;
+  if (isSpeaking() || !(v>=.5f && v<=4)) return false;
   controls.speed=v; return true;
 }
 bool KoyoriNano::setPitch(float v) {

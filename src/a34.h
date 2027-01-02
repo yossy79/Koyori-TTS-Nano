@@ -15,7 +15,7 @@ static inline float dot(const int8_t *q,const float *x,int n){
  for(;i<n;i++)a+=q[i]*x[i];
  return (a+b)+(c+d);
 }
-static int encode(int count,float speed){
+static int encode(int count,float speed,const int* frames){
  phones=count;
  for(int i=0;i<count;i++){
   int id=(int)input[i][0];
@@ -45,7 +45,7 @@ static int encode(int count,float speed){
  int n=0;
  for(int i=0;i<count;i++){
   float d=expf(2.6f+dur_bias[0]+dur_weight_scale[0]*dot(dur_weight,H[i],96));
-  duration[i]=constrain((int)nearbyintf(d/speed),1,180);
+  duration[i]=frames&&frames[i]?frames[i]:constrain((int)nearbyintf(d/speed),1,koyori::maxFrames);
   n+=duration[i];
  }
  phone=frame=0;

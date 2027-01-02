@@ -1,4 +1,5 @@
 #include "KoyoriVoice.h"
+#include <algorithm>
 #include <cassert>
 #include <vector>
 #include <cstdio>
@@ -31,6 +32,40 @@ int main(int argc,char** argv) {
   auto first=audio;
   audio.clear();
   assert(voice.play(push) && audio==first);
+
+  // Phone lengths. 0 keeps the model's own length, and speed leaves the rest alone.
+  std::vector<int> frames(voice.phoneCount());
+  koyori::Controls timed;
+  timed.frames=frames.data();
+  timed.frameCount=int(frames.size());
+  audio.clear();
+  assert(voice.play(push,timed) && audio==first);
+  std::fill(frames.begin(),frames.end(),3);
+  for(float speed:{1.f,4.f}){
+    timed.speed=speed;
+    audio.clear();
+    assert(voice.play(push,timed) && audio.size()==frames.size()*3*128);
+  }
+  std::fill(frames.begin(),frames.end(),0);
+  size_t sizes[2][2];
+  for(int fast=0;fast<2;fast++)for(int i=0;i<2;i++){
+    timed.speed=fast?4:1;
+    frames.back()=i?koyori::maxFrames:1;
+    audio.clear();
+    assert(voice.play(push,timed));
+    sizes[fast][i]=audio.size();
+  }
+  for(auto& s:sizes) assert(s[1]-s[0]==(koyori::maxFrames-1)*128u);
+  assert(sizes[1][0]*3<sizes[0][0]);
+  for(int wrong:{0,timed.frameCount-1,timed.frameCount+1}){
+    koyori::Controls bad=timed;
+    bad.frameCount=wrong;
+    assert(!voice.play(push,bad));
+  }
+  for(int invalid:{-1,koyori::maxFrames+1}){
+    frames[0]=invalid;
+    assert(!voice.play(push,timed));
+  }
   assert(!voice.prepare("今日は") && voice.phoneCount()==0);
   assert(!voice.play(push));
   std::string limit;

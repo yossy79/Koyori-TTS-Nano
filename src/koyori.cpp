@@ -97,6 +97,10 @@ namespace koyori {
 static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw,Controls opts={}){
  static bool busy=false,ready=false;
  if(!sink||busy||!e.x||e.n<1||e.n>maxPhones)return false;
+ if(opts.frames){
+  if(opts.frameCount!=e.n)return false;
+  for(int i=0;i<e.n;i++)if(opts.frames[i]<0||opts.frames[i]>maxFrames)return false;
+ }
  if(!ready){
 #ifdef KOYORI_ESP_DSP
   if(dsps_fft2r_init_fc32(nullptr,512)!=0)return false;
@@ -127,7 +131,7 @@ static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw,Controls opts={})
  packed=realFFT;
 #endif
  busy=true;
- const int n=a34::encode(e.n,opts.speed);
+ const int n=a34::encode(e.n,opts.speed,opts.frames);
  bool ok=n>0&&synth(n,sink,opts);
  busy=false;
  return ok;
@@ -135,7 +139,7 @@ static bool renderImpl(Input e,Sink sink,bool realFFT,bool raw,Controls opts={})
 
 
 bool renderControlled(Input e,Sink sink,Controls c){
- if(!(c.speed>=.5f&&c.speed<=2&&c.pitch>=.5f&&c.pitch<=2&&c.gain>=0&&c.gain<=1))return false;
+ if(!(c.speed>=.5f&&c.speed<=4&&c.pitch>=.5f&&c.pitch<=2&&c.gain>=0&&c.gain<=1))return false;
  return renderImpl(e,sink,true,true,c);
 }
 bool render(Input e,Sink s,bool fft){return renderImpl(e,s,fft,false);}

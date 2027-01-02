@@ -29,7 +29,7 @@ int main(){
   KoyoriNano v,second;
   assert(!v.say("テスト"));
   assert(v.begin(capture) && !v.play());
-  assert(!v.setSpeed(0) && !v.setPitch(NAN) && !v.setVolume(101));
+  assert(!v.setSpeed(0) && !v.setSpeed(4.1f) && !v.setPitch(NAN) && !v.setVolume(101));
   assert(v.prepare("こんにちは、こよりです。"));
   assert(std::string(v.accent())=="コンニチワ↓、コヨリデス↓");
   assert(v.play());
@@ -42,6 +42,9 @@ int main(){
   pcm.clear();
   assert(v.setPitch(1) && v.setSpeed(1.5f) && v.play());
   assert(pcm.size()<normal.size()*.75 && pcm.size()>normal.size()*.60);
+  pcm.clear();
+  assert(v.setSpeed(4) && v.play());
+  assert(pcm.size()<normal.size()*.30 && pcm.size()>normal.size()*.20);
   pcm.clear();
   assert(v.setSpeed(1) && v.setVolume(0) && v.play());
   for(int x:pcm) assert(x==0);
