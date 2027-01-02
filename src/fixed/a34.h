@@ -62,7 +62,7 @@ static inline int32_t dot(const int8_t *q,const int32_t *x,int n){
  }
  return a;
 }
-static int encode(int count,float speed){
+static int encode(int count,float speed,const int* frames){
  static int32_t scale[96],bias[96],dw[288],db[96],nw[96],nb[96];
  phones=count;
  for(int j=0;j<96;j++){scale[j]=toFixed(ac_weight_scale[j],36);bias[j]=toFixed(ac_bias[j],20);}
@@ -109,7 +109,7 @@ static int encode(int count,float speed){
  for(int i=0;i<count;i++){
   const Packed &x=pack(H[i],96);
   const float d=expf(2.6f+dur_bias[0]+dur_weight_scale[0]*ldexpf(dot(dur_weight,x.q,96),-x.bits));
-  duration[i]=constrain((int)nearbyintf(d/speed),1,180);
+  duration[i]=frames&&frames[i]?frames[i]:constrain((int)nearbyintf(d/speed),1,koyori::maxFrames);
   n+=duration[i];
  }
  phone=frame=0;

@@ -55,7 +55,7 @@ ESP32-C3 では ESP32C3 Dev Module を選び、03_I2SSpeaker または 08_PCMCal
 | isSpeaking() / wait() | 処理中か確認 / 完了を待って結果を取得 |
 | stop() | 停止を要求。停止完了は wait() で確認。停止時の結果は false |
 | prepare(text) / play() | 読みを保存 / 保存した特徴から合成。再生ごとに PCM を生成 |
-| setSpeed(0.5〜2.0) | 話速倍率。音素のフレーム数を変更。標準 1 |
+| setSpeed(0.5〜4.0) | 話速倍率。音素のフレーム数を変更。標準 1 |
 | setPitch(0.5〜2.0) | 基本周波数の倍率。標準 1 |
 | setVolume(0〜100) | PCM の振幅を設定。標準 100。M5 の機器音量は別に 60/255 で初期化 |
 | error() / kana() / phones() / accent() / phoneCount() | 完了後のエラー、読み、音素列、アクセント、音素数 |

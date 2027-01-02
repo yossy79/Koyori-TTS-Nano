@@ -31,6 +31,33 @@ int main(int argc,char** argv) {
   auto first=audio;
   audio.clear();
   assert(voice.play(push) && audio==first);
+
+  // Phone lengths. 0 keeps the model's own length, and speed leaves the rest alone.
+  std::vector<int> frames(voice.phoneCount());
+  koyori::Controls timed;
+  timed.frames=frames.data();
+  audio.clear();
+  assert(voice.play(push,timed) && audio==first);
+  frames.assign(frames.size(),3);
+  for(float speed:{1.f,4.f}){
+    timed.speed=speed;
+    audio.clear();
+    assert(voice.play(push,timed) && audio.size()==frames.size()*3*128);
+  }
+  timed.speed=1;
+  frames.assign(frames.size(),0);
+  size_t sizes[2];
+  for(int i=0;i<2;i++){
+    frames.back()=i?koyori::maxFrames:1;
+    audio.clear();
+    assert(voice.play(push,timed));
+    sizes[i]=audio.size();
+  }
+  assert(sizes[1]-sizes[0]==(koyori::maxFrames-1)*128u);
+  for(int invalid:{-1,koyori::maxFrames+1}){
+    frames[0]=invalid;
+    assert(!voice.play(push,timed));
+  }
   assert(!voice.prepare("今日は") && voice.phoneCount()==0);
   assert(!voice.play(push));
   std::string limit;
